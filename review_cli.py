@@ -33,8 +33,11 @@ def _ask_quantity(ask, show):
 
 
 def run_review_session(recommendations, review_log, ask=input, show=print,
-                       reviewer="Store Manager"):
-    """Go through pending recommendations one by one. Returns when done or on quit."""
+                       reviewer="Store Manager", on_decision=None):
+    """Go through pending recommendations one by one. Returns when done or on quit.
+
+    on_decision(recommendation, log_entry), if given, is called after each recorded decision
+    (version 2 uses it to save the decision to Supabase)."""
     pending = [r for r in recommendations if r["status"] == STATUS_PENDING]
     show(f"\n=== STORE MANAGER REVIEW: {len(pending)} pending ===")
     show("The system only records your decision. It never places an order.")
@@ -69,6 +72,8 @@ def run_review_session(recommendations, review_log, ask=input, show=print,
                 show(f"  Not allowed: {error}")
                 continue
             show(f"  Recorded: {recommendation['status']}")
+            if on_decision:
+                on_decision(recommendation, review_log[-1])
             break
 
 

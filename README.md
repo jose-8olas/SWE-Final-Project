@@ -2,105 +2,92 @@
 
 A small Python prototype for retail inventory. **Rules calculate, AI explains, a human approves.**
 
-It reads an inventory CSV, finds items that will run out soon, suggests how much to reorder, and has the Store Manager approve, reject, or modify each suggestion. It never places orders.
+It reads an inventory CSV, flags items that will run out within 7 days, suggests a reorder quantity, and lets the Store Manager approve, reject, or modify each suggestion. It never places orders.
 
-Course project for CEN 5035 / CEN 4010 (Florida Atlantic University). Author: Jose Olascoaga.
+Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jose Olascoaga.
 
-- Solution Design Report: see the PDF submitted with the project. The Report is also available in my github repo
-- Demo recording: _(add link)_
-
-## Why this exists
-
-Stores often check stock by hand, so a fast-selling item can run out between checks. A fixed "fewer than N units" alert also misses the point: 10 units of a slow seller is fine, while 10 units of a fast seller is not. This prototype looks at **days of stock left** (stock divided by average daily sales) instead of a fixed number.
+- Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
+- Demo video: _(add link)_
 
 ## How it works
 
-1. **Login.** Two demo roles: Store Manager and Inventory Employee.
-2. **Load the CSV.** Rows with missing or invalid data are kept and marked "insufficient data". Nothing is guessed.
-3. **Rules Engine.** Calculates average daily sales, days of stock left, the low-stock flag (7 days or fewer), and the reorder quantity (enough for about 14 days).
-4. **AI explanation.** For each flagged item, OpenAI writes a 2–5 sentence explanation using only the calculated facts. Supplier cost is never sent. Every answer is checked. If the call fails, is too slow, or the check fails, a fixed template is used instead.
-5. **Manager review.** The Store Manager approves, rejects, or modifies each recommendation. A modification needs a reason and a new quantity. Every decision goes into a review log.
+1. **Login:** Store Manager or Inventory Employee (demo accounts).
+2. **Load CSV:** bad rows are reported as "insufficient data", never guessed.
+3. **Rules Engine:** days of stock = stock ÷ average daily sales. Flag at 7 days or fewer. Reorder enough for about 14 days.
+4. **AI explanation:** OpenAI explains each flagged item using only the calculated facts. Every answer is checked. If the AI fails or its text is rejected, a template is used.
+5. **Manager review:** approve, reject, or modify (a reason is required). Every decision goes in a review log.
 
-The AI never changes a number. The numbers always come from the rules.
+The AI never changes a number. Supplier cost is never sent to the AI and is hidden from the employee role.
 
-```
-CSV -> validation -> Rules Engine -> AI explanation (or template) -> recommendation -> Store Manager review -> review log
-          login and access log control who can do what
-```
+## Run it (step by step)
 
-## Prerequisites
+You need Python 3.10+ and Git. Commands are for Windows PowerShell (on macOS/Linux use `python3` and `source .venv/bin/activate`).
 
-- Python 3.10 or newer
-- Git
-- An OpenAI API key (optional: without one, the program still runs and uses the template for every explanation)
-
-## Setup
-
-These commands are for Windows PowerShell. On macOS or Linux, use `python3` and `source .venv/bin/activate`.
+**1. Get the code**
 
 ```powershell
 git clone https://github.com/YOUR-USERNAME/low-stock-detection-pipeline.git
 cd low-stock-detection-pipeline
+```
 
+**2. Create the environment and install**
+
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-
 pip install -r requirements.txt
 ```
 
-### Configuration
-
-Copy the example file and add your key:
+**3. Add your settings**
 
 ```powershell
 copy .env.example .env
 ```
 
-Edit `.env`:
+Open `.env` and set your OpenAI key. Never commit `.env`.
 
 ```
 OPENAI_API_KEY=your-key-here
 OPENAI_MODEL=gpt-4.1-mini
 ```
 
-**Never commit `.env` or share your key.** `.env` is listed in `.gitignore`.
+No key? Skip this. The program still runs and uses the template for every explanation.
 
-## Run
-
-Run these from the folder that contains `main.py`.
+**4. Run the demo file**
 
 ```powershell
-python main.py                          # uses data/synthetic_inventory_100.csv
-python main.py path\to\your_file.csv    # uses your own file
+python main.py data\demo_inventory.csv
 ```
+
+Log in with a demo account (below). Expected result: 13 items, 2 invalid rows, 5 low-stock items, 1 manager-review item, 6 recommendations.
+
+**5. Review (manager only)**
+When asked "Start the Store Manager review now?", type `y`. Then `a` approves, `r` rejects, `m` modifies (new quantity and reason), `s` skips, `q` quits. The review log and access log print at the end.
+
+**6. Try the other paths**
+
+- Log in as `employee`: supplier cost is hidden and review is denied.
+- Remove the `OPENAI_API_KEY` line and run again: every explanation uses the template.
+- `python main.py` with no file uses the larger `data\synthetic_inventory_100.csv`.
 
 ### Demo accounts (prototype only)
 
-| Role               | Username   | Password      | Can do                                                     |
-| ------------------ | ---------- | ------------- | ---------------------------------------------------------- |
-| Store Manager      | `manager`  | `manager123`  | Upload, view, see supplier cost, approve / reject / modify |
-| Inventory Employee | `employee` | `employee123` | Upload and view (no supplier cost, no review)              |
+| Role               | Username   | Password      | Can do                                    |
+| ------------------ | ---------- | ------------- | ----------------------------------------- |
+| Store Manager      | `manager`  | `manager123`  | Upload, view, supplier cost, review       |
+| Inventory Employee | `employee` | `employee123` | Upload and view (no supplier cost/review) |
 
-These accounts are fixed in the code for the demo. They are **not secure** and must not be used for real data. Real accounts are future work.
+These are fixed in the code, are **not secure**, and must not protect real data.
 
-### A quick demo
-
-1. Run `python main.py` and log in as `manager`.
-2. Look at the flagged items and their explanations. Each one shows whether the text came from the `AI` or the `TEMPLATE`.
-3. In the review menu, approve one item, reject one, and modify one with a reason.
-4. At the end, read the review log and the access log.
-5. Run again as `employee` to see that review and supplier cost are denied.
-6. Run again with the `OPENAI_API_KEY` line removed from `.env` to see the template fallback.
-
-## Sample data
-
-`data/synthetic_inventory_100.csv` is fictional data made for testing. To make a new file:
+## Run the tests
 
 ```powershell
-python generate_data.py
+python -m pytest
 ```
 
-To use your own file, it needs these columns:
+The tests use a fake AI, so they need no API key or internet.
+
+## Your own CSV
 
 | Column           | Required | Meaning                           |
 | ---------------- | -------- | --------------------------------- |
@@ -108,50 +95,34 @@ To use your own file, it needs these columns:
 | `current_stock`  | Yes      | Units in stock (0 or more)        |
 | `units_sold_30d` | Yes      | Units sold in the last 30 days    |
 | `profit_margin`  | No       | Shown only; does not change flags |
-| `supplier_cost`  | No       | Confidential; Store Manager only  |
+| `supplier_cost`  | No       | Confidential; manager only        |
 
-Do not put real or personal business data in this repository.
+`python generate_data.py` rebuilds the 100-item sample. Use fictional data only.
 
-## Run the tests
+## Optional: save results to Supabase
 
-```powershell
-python -m pytest
-python -m pytest -v        # one line per test
+Off by default. To turn it on, create a Supabase project, run `schema.sql` once in its SQL Editor, `pip install supabase` (already in `requirements.txt`), and add these to `.env` using the **anon** key (never the service-role key):
+
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your-anon-key
 ```
 
-The tests use a fake AI function, so they need no API key and no internet.
+The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. The database rules are prototype-only: anyone holding the key can read and write the tables, and roles are enforced by the program, not the database.
 
-## Project layout
+## Files
 
-| File                | What it does                                                |
-| ------------------- | ----------------------------------------------------------- |
-| `main.py`           | Runs the whole flow                                         |
-| `csv_handler.py`    | Reads and validates the CSV                                 |
-| `rules_engine.py`   | Days of stock, low-stock flag, reorder quantity             |
-| `justification.py`  | AI request, answer check, template fallback, parallel calls |
-| `llm_client.py`     | Connects to OpenAI                                          |
-| `recommendation.py` | Builds a recommendation with its source file and row        |
-| `review.py`         | Approve, reject, modify, and the review log                 |
-| `review_cli.py`     | The manager's review menu                                   |
-| `access.py`         | Login, roles, permission checks, access log                 |
-| `generate_data.py`  | Makes synthetic test data                                   |
-| `tests/`            | Automated tests                                             |
-| `data/`             | Sample CSV files                                            |
+`main.py` (runs the flow), `csv_handler.py` (read and validate), `rules_engine.py` (calculations), `justification.py` and `llm_client.py` (AI, check, template), `recommendation.py`, `review.py` and `review_cli.py` (manager review), `access.py` (login and roles), `storage.py` and `schema.sql` (optional Supabase), `generate_data.py`, `tests/`, `data/`.
 
 ## Known limitations
 
-- Data is kept in memory only and is lost when the program closes.
-- Demo accounts and passwords are fixed in the code.
-- Everything was tested with synthetic data. It has not been tested with a real store or a real Store Manager.
-- The 7-day and 14-day values are fixed. Supplier delivery times are not modeled.
-- AI explanations sometimes have small wording problems, and the template writes "1 units" for one unit.
-- Results are only as current as the uploaded CSV.
-- Whether the AI text is clearer than the template for real users has not been tested.
+- Without Supabase, data is lost when the program closes.
+- Fixed demo accounts; Supabase tables use prototype access rules.
+- Tested only on synthetic data, not with a real store or Store Manager.
+- The 7-day and 14-day values are fixed; supplier delivery times are not modeled.
+- AI text can have small wording glitches, and the template writes "1 units" for one unit.
+- Not tested whether the AI text is clearer than the template for real users.
 
 ## AI assistance
 
-I used Claude to help write and test the code and to draft parts of the report. I reviewed and ran everything myself, and I list what I changed or rejected in the report (Sections 8.4 and the Notes on AI Assistance).
-
-## Contributing and license
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [LICENSE](LICENSE).
+I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report (Section 8.4 and Notes on AI Assistance).

@@ -6,7 +6,7 @@
 
 **GitHub:** [add link] | **Demo video:** [add link]
 
-Note: This report updates Assignments 1 and 2 to match the prototype I built. Sections 1–5 are mostly unchanged, Sections 6–8 show where the implementation differs from my design, and Sections 9–12 are new.
+Note: This report updates Assignments 1 and 2 to match the prototype I built. I modified sections to make a shorter than my previous version.
 
 ---
 

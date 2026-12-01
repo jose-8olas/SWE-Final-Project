@@ -8,6 +8,7 @@ from rules_engine import calculate_inventory_metrics
 from recommendation import create_recommendation
 from justification import justify_many
 from llm_client import load_llm
+from storage import connect, safe, save_recommendations, save_review, save_upload
 from review_cli import run_review_session, show_review_summary
 
 # Log in first. The role decides what this person is allowed to do.
@@ -23,6 +24,10 @@ print(f"\nLogged in as {user['username']} ({user['role']})")
 llm, ai_note = load_llm()
 print(ai_note)
 fallback_reasons = []
+
+# Optional saving to Supabase (needs SUPABASE_URL and SUPABASE_KEY in .env)
+db, db_note = connect()
+print(db_note)
 
 # Load inventory CSV. Use a different file with: python main.py path/to/file.csv
 filename = sys.argv[1] if len(sys.argv) > 1 else "data/synthetic_inventory_100.csv"
@@ -78,6 +83,10 @@ justifications = justify_many(
 # Create a recommendation for every flagged item
 for (item, metrics), (justification, source) in zip(flagged, justifications):
     recommendations.append(create_recommendation(item, metrics, justification, source))
+
+if db:
+    safe("the upload", save_upload, db, inventory, user["username"], len(recommendations))
+    safe("the recommendations", save_recommendations, db, recommendations)
 
 
 # Display items that could not be processed (insufficient data)
@@ -163,7 +172,9 @@ if recommendations:
         except EOFError:  # no keyboard attached (for example, a piped run)
             answer = "n"
         if answer == "y":
-            run_review_session(recommendations, review_log, reviewer=user["username"])
+            on_decision = (lambda rec, entry: safe("the decision", save_review, db, rec, entry)) if db else None
+            run_review_session(recommendations, review_log, reviewer=user["username"],
+                               on_decision=on_decision)
             show_review_summary(recommendations, review_log)
 
 show_access_log(access_log)

@@ -1,4 +1,4 @@
-pandas
-pytest
-openai
+openai>=1.66
 python-dotenv
+supabase
+pytest
