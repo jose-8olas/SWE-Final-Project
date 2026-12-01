@@ -1,0 +1,14 @@
+item_name,current_stock,units_sold_30d,profit_margin,supplier_cost
+Dish Soap,4,157,27.69,108.11
+Paper Plates,7,194,23.15,143.14
+Desk Lamp,1,35,29.08,84.84
+Laundry Detergent,3,48,,48.34
+Cereal,7,213,30.15,132.99
+Broom,13,24,44.84,12.38
+Conditioner,220,296,42.05,127.53
+Stapler,646,397,7.8,100.14
+Face Masks,61,0,13.55,71.77
+Soccer Ball,0,0,40.68,64.87
+Gaming Mouse,98,75,,71.4
+Water Filter,-5,127,30.37,40.7
+Pens,366,,,131.74

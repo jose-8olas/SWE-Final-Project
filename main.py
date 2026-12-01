@@ -1,16 +1,33 @@
+import sys
+
+from access import (
+    ACTION_REVIEW, ACTION_UPLOAD, ACTION_VIEW, filter_item, login, require, show_access_log,
+)
 from csv_handler import load_inventory
 from rules_engine import calculate_inventory_metrics
 from recommendation import create_recommendation
 from justification import justify_many
 from llm_client import load_llm
+from review_cli import run_review_session, show_review_summary
+
+# Log in first. The role decides what this person is allowed to do.
+user = login()
+if user is None:
+    print("Login failed.")
+    raise SystemExit(1)
+
+access_log = []
+print(f"\nLogged in as {user['username']} ({user['role']})")
 
 # AI plug-in: uses OpenAI if OPENAI_API_KEY is set (in .env), otherwise the template only.
 llm, ai_note = load_llm()
 print(ai_note)
 fallback_reasons = []
 
-# Load inventory CSV
-filename = "data/synthetic_inventory_100.csv"
+# Load inventory CSV. Use a different file with: python main.py path/to/file.csv
+filename = sys.argv[1] if len(sys.argv) > 1 else "data/synthetic_inventory_100.csv"
+
+require(user, ACTION_UPLOAD, access_log)  # permission is checked before the upload
 
 try:
     inventory = load_inventory(filename)
@@ -45,7 +62,8 @@ for item in inventory:
     metrics = calculate_inventory_metrics(item)
 
     # Combine original inventory information with calculated metrics
-    result = {**item, **metrics}
+    # (confidential fields such as supplier cost are removed unless the role may see them)
+    result = {**filter_item(item, user), **metrics}
     results.append(result)
 
     if metrics["low_stock"]:
@@ -76,6 +94,7 @@ if invalid_items:
 
 
 # Display flagged inventory items
+require(user, ACTION_VIEW, access_log)
 print("\n--- LOW-STOCK DETECTION RESULTS ---")
 
 for item in results:
@@ -88,6 +107,8 @@ for item in results:
             print("Average daily sales:", item["average_daily_sales"])
             print("Days remaining:", item["days_left"])
             print("Recommended reorder:", item["reorder_quantity"])
+            if item.get("supplier_cost") is not None:  # only present for the Store Manager
+                print("Supplier cost (confidential):", item["supplier_cost"])
 
 
 # Display inventory summary
@@ -126,3 +147,23 @@ sources = [r["justification_source"] for r in recommendations if r["justificatio
 print("\nJustification sources: AI =", sources.count("AI"), "| TEMPLATE =", sources.count("TEMPLATE"))
 for name, why in fallback_reasons:
     print(f"   AI fallback for {name}: {why}")
+
+
+# Store Manager review (approve / modify / reject). Only the Store Manager role may do this.
+# The system only records decisions; it never places an order.
+review_log = []
+if recommendations:
+    try:
+        require(user, ACTION_REVIEW, access_log)
+    except PermissionError as error:
+        print(f"\n{error} Ask the Store Manager to review these recommendations.")
+    else:
+        try:
+            answer = input("\nStart the Store Manager review now? (y/n) ").strip().lower()
+        except EOFError:  # no keyboard attached (for example, a piped run)
+            answer = "n"
+        if answer == "y":
+            run_review_session(recommendations, review_log, reviewer=user["username"])
+            show_review_summary(recommendations, review_log)
+
+show_access_log(access_log)
