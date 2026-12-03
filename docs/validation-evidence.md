@@ -257,9 +257,17 @@ This was one run. The time depends on the network and the OpenAI response speed,
 
 After the manager review in Run 3, the three tables held 1 upload row (`f6148ac6`), 6 recommendation rows, and 6 review log rows. Screenshots:
 
-- [uploads](supabase-uploads.png)
-- [recommendations](supabase-recommendations.png)
-- [review_log](supabase-review-log.png)
+**uploads**
+
+![uploads table](supabase-uploads.png)
+
+**recommendations**
+
+![recommendations table](supabase-recommendations.png)
+
+**review_log**
+
+![review_log table](supabase-review-log.png)
 
 Column check (SQL query on `information_schema.columns`):
 
