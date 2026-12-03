@@ -126,3 +126,11 @@ The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. 
 ## AI assistance
 
 I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report (Section 8.4 and Notes on AI Assistance).
+
+## Validation evidence
+
+Terminal output and Supabase screenshots from the runs in the report (Section 11) are in [`docs/validation-evidence.md`](docs/validation-evidence.md). The 100-item timing run uses `python time_run.py data\synthetic_inventory_100.csv`, which times the pipeline without login or Supabase saving.
+
+## License and contributing
+
+MIT License (see [`LICENSE`](LICENSE)). This is a course project, so it is not set up for outside contributions, but see [`CONTRIBUTING.md`](CONTRIBUTING.md) for how to report a problem or run the tests.
