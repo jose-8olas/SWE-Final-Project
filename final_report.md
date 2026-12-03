@@ -342,17 +342,17 @@ The prototype is a command-line Python program. First, I built the initial Pytho
 
 ## 11. Validation Evidence
 
-I ran these checks with `gpt-4.1-mini` (Python 3.13). The table gives the result of each run. The full terminal output is in [`docs/validation-evidence.md`](https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md) in the repository.
+I ran these checks with `gpt-4.1-mini` (Python 3.13). The table gives the result of each run. The full terminal output is in [https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md](https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md) in the repository.
 
-| #   | Run                                       | Result                                                                                       | Tests                        |
-| --- | ----------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------- |
-| 1   | `python -m pytest`                        | 130 passed in 3.50 s                                                                         | T-01 to T-09                 |
-| 2   | `demo_inventory.csv`, AI on               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0. | T-02, T-03, T-04, T-07, T-08 |
-| 3   | Manager review                            | [approve one, reject one, modify two with reasons]                                           | T-06                         |
-| 4   | Employee login (the run in row 2)         | Review denied and logged as `denied`. No supplier cost shown.                                | T-05                         |
-| 5   | No `OPENAI_API_KEY`                       | AI off, AI = 0, TEMPLATE = 5. The run completed normally.                                    | T-04, T-09                   |
-| 6   | `synthetic_inventory_100.csv` with OpenAI | [AI = ? / TEMPLATE = ?; total time in seconds]                                               | T-01                         |
-| 7   | Supabase saving (optional)                | [`Saving to Supabase: ON`; the three tables; no `supplier_cost` column]                      | Section 9                    |
+| #   | Run                                                       | Result                                                                                                                                                                                                       | Tests                        |
+| --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| 1   | `python -m pytest`                                        | 130 passed in 3.50 s                                                                                                                                                                                         | T-01 to T-09                 |
+| 2   | `demo_inventory.csv`, AI on                               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                                                                                                 | T-02, T-03, T-04, T-07, T-08 |
+| 3   | Manager review (AI on, Supabase on)                       | 6 pending → 3 approved, 1 rejected, 2 modified (Desk Lamp 16 → 36; Soccer Ball no quantity → 50). All 6 decisions and reasons appear in the review log.                                                      | T-06                         |
+| 4   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                                                                                                | T-05                         |
+| 5   | No `OPENAI_API_KEY`                                       | AI off, AI = 0, TEMPLATE = 5. The run completed normally.                                                                                                                                                    | T-04, T-09                   |
+| 6   | `synthetic_inventory_100.csv` with OpenAI (`time_run.py`) | 100 items, 30 flagged (25 with explanations, 5 manager review). AI = 25, TEMPLATE = 0, no fallbacks. Total time 7.0 seconds in one run.                                                                      | T-01                         |
+| 7   | Supabase saving (optional)                                | `Saving to Supabase: ON`. After the manager review in row 3, the tables held 1 upload, 6 recommendations, and 6 review log rows. No table has a `supplier_cost` column, since it is treated as confidential. | Section 9                    |
 
 **Employee run (row 4):** `Access denied: the Inventory Employee role cannot review recommendations.` The access log shows `review recommendations | denied`.
 
