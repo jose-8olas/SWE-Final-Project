@@ -125,7 +125,7 @@ The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. 
 
 ## AI assistance
 
-I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report (Section 8.4 and Notes on AI Assistance).
+AI was used to develop the README instructions. I started from my intial draft and AI just made it better and reworded it differently. I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report.
 
 ## Validation evidence
 

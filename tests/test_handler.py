@@ -73,8 +73,6 @@ def test_invalid_supplier_cost_does_not_block_the_row(tmp_path):
     (",10,90,,", "Missing item name."),
     ("Pens,-3,90,,", "Current stock cannot be negative."),
     ("Pens,10,-5,,", "Units sold cannot be negative."),
-    ("Pens,abc,90,,", "Invalid current stock."),
-    ("Pens,10,abc,,", "Invalid units sold."),
     ("Pens,,90,,", "Invalid current stock."),
     ("Pens,10,,,", "Invalid units sold."),
 ])

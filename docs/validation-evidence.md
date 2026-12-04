@@ -1,10 +1,10 @@
 # Validation Evidence (terminal output)
 
-This file holds the terminal output behind the table in Section 11 of the report. All runs were done on 2026-12-03 with `gpt-4.1-mini` on Python 3.13. Parts of the output that repeat are cut and marked `[...]`. Passwords and API keys are never printed by the program.
+This file holds the terminal output behind the table in the report. All runs were done on 2026-12-03 with `gpt-4.1-mini` on Python 3.13. Parts of the output that repeat are cut and marked `[...]`. Passwords and API keys are never printed by the program.
 
 | #   | Run                                                       | Result                                                                                                                       |
 | --- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `python -m pytest`                                        | 130 passed in 3.50 s                                                                                                         |
+| 1   | `python -m pytest`                                        | 117 passed in 3.43 seconds s                                                                                                 |
 | 2   | `demo_inventory.csv`, AI on                               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                 |
 | 3   | Manager review                                            | 3 approved, 1 rejected, 2 modified, all logged                                                                               |
 | 4   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                |
@@ -26,7 +26,7 @@ This file holds the terminal output behind the table in Section 11 of the report
 | T-08 | Invalid data          | Runs 1, 2 (Water Filter, Pens)                                    |
 | T-09 | AI timeout            | Runs 1, 5                                                         |
 
-Run 1 is the full pytest suite (130 tests), which covers every T-number. Runs 2 to 7 are runs of the real program.
+Run 1 is the full pytest suite (117 tests). Runs 2 to 7 are runs of the real program.
 
 ## Run 1: tests
 
@@ -34,19 +34,19 @@ Run 1 is the full pytest suite (130 tests), which covers every T-number. Runs 2 
 > python -m pytest
 ============================= test session starts =============================
 platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0
-collected 130 items
+collected 117 items
 
-tests\test_access.py .................                                  [ 13%]
-tests\test_handler.py ....................                              [ 28%]
-tests\test_justification.py ..................................          [ 54%]
-tests\test_llm_client.py .....                                          [ 58%]
-tests\test_performance.py ...                                           [ 60%]
+tests\test_access.py ..............                                     [ 11%]
+tests\test_handler.py ..................                                [ 27%]
+tests\test_justification.py ..............................              [ 52%]
+tests\test_llm_client.py .....                                          [ 57%]
+tests\test_performance.py ...                                           [ 59%]
 tests\test_recommendation.py .........                                  [ 67%]
-tests\test_review.py ........................                           [ 86%]
-tests\test_rules.py ........                                            [ 92%]
+tests\test_review.py ....................                               [ 84%]
+tests\test_rules.py ........                                            [ 91%]
 tests\test_storage.py ..........                                        [100%]
 
-============================= 130 passed in 3.50s =============================
+============================= 117 passed in 3.43s =============================
 ```
 
 ## Runs 2 and 4: AI on, logged in as the Inventory Employee
