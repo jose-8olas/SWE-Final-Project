@@ -15,9 +15,15 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 2. **Load CSV:** bad rows are reported as "insufficient data", never guessed.
 3. **Rules Engine:** days of stock = stock ÷ average daily sales. Flag at 7 days or fewer. Reorder enough for about 14 days.
 4. **AI explanation:** OpenAI explains each flagged item using only the calculated facts. Every answer is checked. If the AI fails or its text is rejected, a template is used.
-5. **Manager review:** approve, reject, or modify (a reason is required). Every decision goes in a review log.
+5. **Manager review:** approve, reject, or modify (a reason is required for this part). Every decision goes in a review log.
 
 The AI never changes a number. Supplier cost is never sent to the AI and is hidden from the employee role.
+
+## Architecture
+
+The pipeline consists of three main parts. Firstly, it has a Rules Engine component. This consists of calculations that will be used for the recommendations. Next, we have the AI part. This consists of creating the AI explanation for each item. Lastly, the final component involves the store manager reviewing the recommendations. For example, he or she can approve, modify, or reject them.
+
+![Architecture diagram](docs/figure-6-1-architecture.png)
 
 ## Run it (step by step)
 
@@ -64,7 +70,7 @@ Log in with a demo account (below). Expected result: 13 items, 2 invalid rows, 5
 **5. Review (manager only)**
 When asked "Start the Store Manager review now?", type `y`. Then `a` approves, `r` rejects, `m` modifies (new quantity and reason), `s` skips, `q` quits. The review log and access log print at the end.
 
-**6. Try the other paths**
+**6. Try employee login**
 
 - Log in as `employee`: supplier cost is hidden and review is denied.
 - Remove the `OPENAI_API_KEY` line and run again: every explanation uses the template.
@@ -77,7 +83,7 @@ When asked "Start the Store Manager review now?", type `y`. Then `a` approves, `
 | Store Manager      | `manager`  | `manager123`  | Upload, view, supplier cost, review       |
 | Inventory Employee | `employee` | `employee123` | Upload and view (no supplier cost/review) |
 
-These are fixed in the code, are **not secure**, and must not protect real data.
+These are fixed in the code, so they are not safe to use for real scenarios. This is for demonstration purposes.
 
 ## Run the tests
 
@@ -97,7 +103,7 @@ The tests use a fake AI, so they need no API key or internet.
 | `profit_margin`  | No       | Shown only; does not change flags |
 | `supplier_cost`  | No       | Confidential; manager only        |
 
-`python generate_data.py` rebuilds the 100-item sample. Use fictional data only.
+`python generate_data.py` rebuilds the 100-item dataset. Use fictional data only. This file can be modified to create different 100-item dataset.
 
 ## Optional: save results to Supabase
 
@@ -112,7 +118,7 @@ The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. 
 
 ## Files
 
-`main.py` (runs the flow), `csv_handler.py` (read and validate), `rules_engine.py` (calculations), `justification.py` and `llm_client.py` (AI, check, template), `recommendation.py`, `review.py` and `review_cli.py` (manager review), `access.py` (login and roles), `storage.py` and `schema.sql` (optional Supabase), `generate_data.py`, `tests/`, `data/`.
+`main.py` (runs the flow), `csv_handler.py` (read and validate), `rules_engine.py` (calculations), `justification.py` and `llm_client.py` (AI, check, template), `recommendation.py`, `review.py` and `review_cli.py` (manager review), `access.py` (login and roles), `storage.py` and `schema.sql` (optional Supabase), `generate_data.py`(generates 100-item dataste), `tests/`, `data/`.
 
 ## Known limitations
 
@@ -129,7 +135,7 @@ AI was used to develop the README instructions. I started from my intial draft a
 
 ## Validation evidence
 
-Terminal output and Supabase screenshots from the runs in the report (Section 11) are in [`docs/validation-evidence.md`](docs/validation-evidence.md). The 100-item timing run uses `python time_run.py data\synthetic_inventory_100.csv`, which times the pipeline without login or Supabase saving.
+Terminal output and Supabase screenshots from the runs are in [`docs/validation-evidence.md`](docs/validation-evidence.md). The 100-item timing run uses `python time_run.py data\synthetic_inventory_100.csv`, which times the pipeline without login or Supabase saving.
 
 ## License and contributing
 
