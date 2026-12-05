@@ -4,10 +4,10 @@ This file holds the terminal output behind the table in the report. All runs wer
 
 | #   | Run                                                       | Result                                                                                                                       |
 | --- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `python -m pytest`                                        | 117 passed in 3.43 seconds s                                                                                                 |
+| 1   | `python -m pytest`                                        | 117 passed in 3.43 s                                                                                                         |
 | 2   | `demo_inventory.csv`, AI on                               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                 |
-| 3   | Manager review                                            | 3 approved, 1 rejected, 2 modified, all logged                                                                               |
-| 4   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                |
+| 3   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                |
+| 4   | Manager review                                            | 3 approved, 1 rejected, 2 modified, all logged                                                                               |
 | 5   | No `OPENAI_API_KEY`                                       | AI off, AI = 0, TEMPLATE = 5                                                                                                 |
 | 6   | `synthetic_inventory_100.csv` with OpenAI (`time_run.py`) | 100 items, 30 flagged (25 with explanations, 5 manager review). AI = 25, TEMPLATE = 0, no fallbacks. Total time 7.0 seconds. |
 | 7   | Supabase saving (optional)                                | 1 upload, 6 recommendations, 6 review log rows; no `supplier_cost` column                                                    |
@@ -20,8 +20,8 @@ This file holds the terminal output behind the table in the report. All runs wer
 | T-02 | Rules                 | Runs 1, 2                                                         |
 | T-03 | Data quality          | Runs 1, 2                                                         |
 | T-04 | AI check and template | Runs 1, 2, 5                                                      |
-| T-05 | Roles                 | Runs 1, 2 and 4 (employee)                                        |
-| T-06 | Review                | Runs 1, 3                                                         |
+| T-05 | Roles                 | Runs 1, 2 and 3 (employee)                                        |
+| T-06 | Review                | Runs 1, 4                                                         |
 | T-07 | Zero sales            | Runs 1, 2 (Soccer Ball)                                           |
 | T-08 | Invalid data          | Runs 1, 2 (Water Filter, Pens)                                    |
 | T-09 | AI timeout            | Runs 1, 5                                                         |
@@ -49,7 +49,7 @@ tests\test_storage.py ..........                                        [100%]
 ============================= 117 passed in 3.43s =============================
 ```
 
-## Runs 2 and 4: AI on, logged in as the Inventory Employee
+## Runs 2 and 3: AI on, logged in as the Inventory Employee
 
 ```
 > python main.py data\demo_inventory.csv
@@ -105,7 +105,7 @@ Access denied: the Inventory Employee role cannot review recommendations. Ask th
 
 The employee output has no "Supplier cost (confidential)" lines.
 
-## Run 3: Store Manager review (AI on, Supabase on)
+## Run 4: Store Manager review (AI on, Supabase on)
 
 ```
 > python main.py data\demo_inventory.csv
@@ -189,7 +189,7 @@ Final quantity for Soccer Ball: 50 (the manager places any order outside this sy
 2026-12-03T17:32:32 | manager (Store Manager) | review recommendations | allowed
 ```
 
-The manager sees "Supplier cost (confidential)" lines in the results (not repeated here). The employee in runs 2 and 4 does not.
+The manager sees "Supplier cost (confidential)" lines in the results (not repeated here). The employee in runs 2 and 3 does not.
 
 ## Run 5: no API key, logged in as the Store Manager
 
@@ -255,7 +255,7 @@ This was one run. The time depends on the network and the OpenAI response speed,
 
 ## Run 7: Supabase
 
-After the manager review in Run 3, the three tables held 1 upload row (`f6148ac6`), 6 recommendation rows, and 6 review log rows. Screenshots:
+After the manager review in Run 4, the three tables held 1 upload row (`f6148ac6`), 6 recommendation rows, and 6 review log rows. Screenshots:
 
 **uploads**
 
