@@ -7,7 +7,7 @@ It reads an inventory CSV, flags items that will run out within 7 days, suggests
 Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jose Olascoaga.
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
-- Demo video: _(add link)_
+- Demo video: https://youtu.be/y-320Yri5OA
 
 ## How it works
 
@@ -18,6 +18,10 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 5. **Manager review:** approve, reject, or modify (a reason is required for this part). Every decision goes in a review log.
 
 The AI never changes a number. Supplier cost is never sent to the AI and is hidden from the employee role.
+
+## GIFS
+
+![Employee review demo](docs/gif_swe1.gif)
 
 ## Architecture
 

@@ -26,15 +26,11 @@ I propose the Low-Stock Detection Pipeline, an AI-enabled system that analyzes u
 
 ## 2. Problem Scenario
 
-Retail stores must continuously track inventory to ensure products remain available for customers. Currently, Authorized Inventory Employees check inventory records to determine how much stock remains for each product.
-
-This manual review process is inconsistent. Because checks depend on staff remembering to review records regularly, items meeting a low-stock condition can go unnoticed for days. When a product becomes unavailable, customers who want it cannot purchase it and are likely to buy from a competitor instead. This results in lost sales and can also affect customer loyalty.
+Retail stores must continuously track inventory to ensure products remain available for customers. Currently, Authorized Inventory Employees check inventory records to determine how much stock remains for each product. This manual review process is inconsistent. Because checks depend on staff remembering to review records regularly, items meeting a low-stock condition can go unnoticed for days. When a product becomes unavailable, customers who want it cannot purchase it and are likely to buy from a competitor instead. This results in lost sales and can also affect customer loyalty.
 
 A simple fixed stock-count threshold is not, by itself, a signal of urgency. Two products with the same remaining stock can represent very different levels of risk depending on how frequently each one is purchased. For example, an item that does not sell quickly, with 10 units left may not need attention for weeks, while an item that sells out quickly within days, with the same number of units remaining may sell out within a day. A meaningful low-stock condition therefore needs to account for stock level relative to sales velocity (how frequently the product is bought). Profit is shown when available but does not affect the condition.
 
-Additionally, research on retail inventory practices provides a baseline for how inventory is monitored in retail environments. The research article _On the Measurement of Inventory Record Inaccuracies_ describes several inventory-audit methods reported by retailers, including gap scans that may be performed daily or weekly to identify and investigate shelf stockouts and cycle counts that may be performed weekly or monthly for selected products (Glock et al., 2025). These practices demonstrate that inventory monitoring can involve recurring checks of inventory records and physical stock. However, recurring checks may not continuously evaluate the risk associated with fast-moving products.
-
-The store manager reviews every recommendation the pipeline produces. The store manager may approve, reject, or modify each recommendation, and is the only stakeholder authorized to act on it. The pipeline does not place orders on its own. This retained human authority ensures that final purchasing decisions, which carry financial risk, remain with a human who can weigh factors the system may not capture, such as an upcoming promotion, product delivery delays, or a seasonal demand shift.
+Additionally, research on retail inventory practices provides a baseline for how inventory is monitored in retail environments. The research article _On the Measurement of Inventory Record Inaccuracies_ describes several inventory-audit methods reported by retailers, including gap scans that may be performed daily or weekly to identify and investigate shelf stockouts and cycle counts that may be performed weekly or monthly for selected products (Glock et al., 2025). These practices demonstrate that inventory monitoring can involve recurring checks of inventory records and physical stock. However, recurring checks may not continuously evaluate the risk associated with fast-moving products. The store manager reviews every recommendation the pipeline produces. The store manager may approve, reject, or modify each recommendation, and is the only stakeholder authorized to act on it. The pipeline does not place orders on its own. This retained human authority ensures that final purchasing decisions, which carry financial risk, remain with a human who can weigh factors the system may not capture, such as an upcoming promotion, product delivery delays, or a seasonal demand shift.
 
 | Role                              | Relationship to the System                                                                                              |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -56,17 +52,17 @@ Additionally, I reviewed publicly available retail operations guidance and indus
 ### 3.1 Current Workflow
 
 <div align="center">
-<div style="max-width: 300px; margin: 0 auto;">
+<div style="max-width: 1100px; margin: 0 auto;">
 
 ```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 10, 'rankSpacing': 18, 'curve': 'basis'}, 'themeVariables': {'fontSize': '10px'}}}%%
-flowchart TD
-    A["Authorized Inventory Employee"] --> B["Periodically checks inventory records"]
-    B --> C{"Item looks low?"}
-    C -- Yes --> D["Flags item for reorder"]
-    C -- "No / missed" --> E["Fast-selling item goes unnoticed"]
-    E --> F["Stockout: lost sales"]
-    D --> G["Store Manager decides whether to order"]
+%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 22, 'curve': 'basis', 'padding': 8}, 'themeVariables': {'fontSize': '22px'}}}%%
+flowchart LR
+    A["Authorized<br>Inventory<br>Employee"] --> B["Periodically<br>checks<br>inventory<br>records"]
+    B --> C{"Item<br>looks<br>low?"}
+    C -- Yes --> D["Flags item<br>for reorder"]
+    C -- "No / missed" --> E["Fast-selling<br>item goes<br>unnoticed"]
+    E --> F["Stockout:<br>lost sales"]
+    D --> G["Store<br>Manager<br>decides<br>whether<br>to order"]
 
     style A fill:#EEEDFE,stroke:#534AB7,color:#26215C
     style B fill:#EEEDFE,stroke:#534AB7,color:#26215C
@@ -88,7 +84,7 @@ Checks depend on staff remembering to review records, so fast-moving items can b
 <div style="max-width: 900px; margin: 0 auto;">
 
 ```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 22, 'curve': 'basis', 'padding': 8}, 'themeVariables': {'fontSize': '18px'}}}%%
+%%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 22, 'curve': 'basis', 'padding': 8}, 'themeVariables': {'fontSize': '22px'}}}%%
 flowchart LR
     A["Employee<br>uploads<br>CSV"] --> B["Pipeline<br>analyzes<br>data"]
     B --> C{"Item<br>result"}
@@ -159,7 +155,7 @@ The pipeline uses Decision Intelligence with some Data Intelligence elements (CS
 
 Note: The project provides a login with two roles controls access, and every permission check goes in an access log.
 
-<img src="figure-6-1-architecture.png" alt="Figure 6.1 Solution Architecture" width="500">
+<img src="figure-6-1-architecture.png" alt="Figure 6.1 Solution Architecture" width="400">
 
 **Figure 6.1:** Solution architecture of the implemented prototype.
 
@@ -332,7 +328,7 @@ Tests use pytest (`python -m pytest`) and all 117 tests passed. The AI tests use
 | Manager review  | Approve, reject, modify with a reason      | Same; decided items locked; quantity validated                                                       | Added lock and quantity check   |
 | Access control  | Two roles, supplier cost hidden            | Login with two fixed demo accounts, access log                                                       | Added login and access log      |
 | Storage         | In-memory only                             | In-memory, plus optional Supabase saving (off unless configured)                                     | Optional extra added            |
-| Tests           | T-01 to T-09                               | 117 pytest tests; T-01 uses a simulated AI delay                                                     | Real timing in Section 11       |
+| Tests           | T-01 to T-09                               | 117 pytest tests; T-01 uses a simulated AI delay                                                     | Real timing in Section 10       |
 | Ordering        | Never                                      | No function for it exists                                                                            | As planned                      |
 
 ## 9. Implementation Process
@@ -349,18 +345,37 @@ I ran these checks with `gpt-4.1-mini` (Python 3.13). The table gives the result
 | --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
 | 1   | `python -m pytest`                                        | 117 passed in 3.43 seconds                                                                                                                                                                                   | T-01 to T-09                 |
 | 2   | `demo_inventory.csv`, AI on                               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                                                                                                 | T-02, T-03, T-04, T-07, T-08 |
-| 3   | Manager review (AI on, Supabase on)                       | 6 pending → 3 approved, 1 rejected, 2 modified (Desk Lamp 16 → 36; Soccer Ball no quantity → 50). All 6 decisions and reasons appear in the review log.                                                      | T-06                         |
-| 4   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                                                                                                | T-05                         |
+| 3   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                                                                                                | T-05                         |
+| 4   | Manager review (AI on, Supabase on)                       | 6 pending → 3 approved, 1 rejected, 2 modified (Desk Lamp 16 → 36; Soccer Ball no quantity → 30). All 6 decisions and reasons appear in the review log.                                                      | T-06                         |
 | 5   | No `OPENAI_API_KEY`                                       | AI off, AI = 0, TEMPLATE = 5. The run completed normally.                                                                                                                                                    | T-04, T-09                   |
 | 6   | `synthetic_inventory_100.csv` with OpenAI (`time_run.py`) | 100 items, 30 flagged (25 with explanations, 5 manager review). AI = 25, TEMPLATE = 0, no fallbacks. Total time 7.0 seconds in one run.                                                                      | T-01                         |
-| 7   | Supabase saving (optional)                                | `Saving to Supabase: ON`. After the manager review in row 3, the tables held 1 upload, 6 recommendations, and 6 review log rows. No table has a `supplier_cost` column, since it is treated as confidential. | Section 9                    |
+| 7   | Supabase saving (optional)                                | `Saving to Supabase: ON`. After the manager review in row 4, the tables held 1 upload, 6 recommendations, and 6 review log rows. No table has a `supplier_cost` column, since it is treated as confidential. | -                            |
 
-**Employee run (row 4):** `Access denied: the Inventory Employee role cannot review recommendations.` The access log shows `review recommendations | denied`.
+**Sample run (manager, Run 4, condensed).** The full output is in `docs/validation-evidence.md`.
 
-**AI explanation vs. template (Dish Soap, same facts):**
+```
+> python main.py data\demo_inventory.csv
+Logged in as manager (Store Manager)
+AI justifications: ON (model gpt-4.1-mini)
+Saving to Supabase: ON
 
-- _AI:_ "Dish Soap has approximately 0.76 days of stock left, which is below the low stock threshold of 7 days. The suggested reorder quantity is 70 units to cover the target period of 14 days. This recommendation is based on current stock and average daily sales data."
-- _Template:_ "Dish Soap has 4 units left and sells about 5.23 per day, so about 0.76 days of stock remain. A reorder of 70 units would cover about 14 days."
+--- INSUFFICIENT DATA ---
+Row 14 (demo_inventory.csv): A reliable recommendation cannot be calculated for Pens. Invalid units sold.
+[...]
+Dish Soap - LOW STOCK
+Days remaining: 0.76
+Recommended reorder: 70
+Supplier cost (confidential): 108.11
+[...]
+Soccer Ball - MANAGER REVIEW REQUIRED
+
+Justification sources: AI = 5 | TEMPLATE = 0
+[...]
+--- REVIEW LOG ---
+2026-12-04T21:41:17 | manager | Desk Lamp | modify -> 36 | pending review -> modified | reason: need more lamps to sell
+2026-12-04T21:42:09 | manager | Soccer Ball | modify -> 30 | pending review -> modified | reason: there are no products left so we need more as soon as possible
+[...]
+```
 
 ## 11. Observed Behavior, Limitations, and Links
 
