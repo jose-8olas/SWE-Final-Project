@@ -26,8 +26,8 @@ You need Python 3.10+ and Git. Commands are for Windows PowerShell (on macOS/Lin
 **1. Get the code**
 
 ```powershell
-git clone https://github.com/YOUR-USERNAME/low-stock-detection-pipeline.git
-cd low-stock-detection-pipeline
+git clone https://github.com/jose-8olas/SWE-Final-Project.git
+cd SWE-Final-Project
 ```
 
 **2. Create the environment and install**
