@@ -8,6 +8,7 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
 - Demo video: https://youtu.be/y-320Yri5OA
+  [![Demo video](https://img.youtube.com/vi/YOUR_VIDEO_ID/0.jpg)](https://youtu.be/YOUR_VIDEO_ID)
 
 ## How it works
 
