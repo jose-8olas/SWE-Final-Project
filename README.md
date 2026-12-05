@@ -21,7 +21,17 @@ The AI never changes a number. Supplier cost is never sent to the AI and is hidd
 
 ## GIFS
 
+Employee Account and Supabase
+
 ![Employee review demo](docs/gif_swe1.gif)
+
+Manager Account
+
+![Employee review demo](docs/gif_swe2.gif)
+
+Manager Account on Supabase
+
+![Employee review demo](docs/gif_swe2.gif)
 
 ## Architecture
 

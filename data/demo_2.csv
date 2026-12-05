@@ -1,0 +1,9 @@
+item_name,current_stock,units_sold_30d,profit_margin,supplier_cost
+Paper Towels,8,150,24.0,3.60
+Granola Bars,10,60,,2.15
+Dog Food,12,300,31.5,14.80
+Yoga Mat,60,24,38.0,9.90
+Hand Soap,0,0,20.0,1.75
+Gift Cards,40,0,,0.00
+Toothpaste,25,abc,15.0,1.20
+Candles,-5,40,28.0,4.30
