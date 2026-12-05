@@ -7,7 +7,7 @@ It reads an inventory CSV, flags items that will run out within 7 days, suggests
 Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jose Olascoaga.
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
-- Demo video: https://youtu.be/y-320Yri5OA
+- Demo video: https://youtu.be/y-320Yri5OA or click below to view video as well
 
 [![Demo video](https://img.youtube.com/vi/y-320Yri5OA/0.jpg)](https://youtu.be/y-320Yri5OA)
 

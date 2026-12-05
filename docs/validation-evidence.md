@@ -1,6 +1,6 @@
 # Validation Evidence (terminal output)
 
-This file holds the terminal output behind the table in the report. The runs were done on 2026-12-03 and 2026-12-04 with `gpt-4.1-mini` on Python 3.13. Parts of the output that repeat are cut and marked `[...]`. Passwords and API keys are never printed by the program.
+This file holds the terminal output behind the table in the report. The runs were done on 2026-12-03 and 2026-12-04 with `gpt-4.1-mini` on Python 3.13. Passwords and API keys are never printed by the program.
 
 | #   | Run                                                       | Result                                                                                                                       |
 | --- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
