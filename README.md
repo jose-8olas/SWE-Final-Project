@@ -31,7 +31,7 @@ Manager Account
 
 Manager Account on Supabase
 
-![Employee review demo](docs/gif_swe2.gif)
+![Employee review demo](docs/gif_swe3.gif)
 
 ## Architecture
 
