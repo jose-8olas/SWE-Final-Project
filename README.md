@@ -6,9 +6,9 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
 - Repository: https://github.com/jose-8olas/SWE-Final-Project
-- Demo video: https://youtu.be/y-320Yri5OA or click below to view video as well
+- Demo video: https://youtu.be/oVgbgXcNKC0 or click below to view video as well
 
-[![Demo video](https://img.youtube.com/vi/y-320Yri5OA/0.jpg)](https://youtu.be/y-320Yri5OA)
+[![Demo video](https://img.youtube.com/vi/oVgbgXcNKC0/0.jpg)](https://youtu.be/oVgbgXcNKC0)
 
 ## How it works
 
@@ -61,7 +61,11 @@ pip install -r requirements.txt
 
 **3. Add your settings**
 
-Use the `.env.example` and rename it to `.env`.
+Copy `.env.example` to youre `.env`:
+
+```powershell
+copy .env.example .env
+```
 
 Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not wanted commited.
 

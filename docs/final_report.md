@@ -2,7 +2,7 @@
 
 **Date:** 12/1/2026 | **Author:** Jose Olascoaga (jolascoaga2022@fau.edu) | **Course:** CEN 5035-042 Principles of Software Engineering
 
-**GitHub:** [https://github.com/jose-8olas/SWE-Final-Project](https://github.com/jose-8olas/SWE-Final-Project) | **Demo video:** [https://youtu.be/y-320Yri5OA](https://youtu.be/y-320Yri5OA)
+**GitHub:** [https://github.com/jose-8olas/SWE-Final-Project](https://github.com/jose-8olas/SWE-Final-Project) | **Demo video:** [https://youtu.be/oVgbgXcNKC0](https://youtu.be/oVgbgXcNKC0)
 
 Note: This report updates Assignment 2 to match the prototype I built. I modified sections to make it shorter than my previous version.
 
