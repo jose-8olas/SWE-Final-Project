@@ -118,16 +118,16 @@ _Legend: blue/purple = human roles, teal = AI system processing, gray = decision
 
 ### 4.1 Functional Requirements and Validation Questions
 
-| ID    | Priority | Functional Requirement                                                                                                                                                                              | Source / Rationale                               | Validation Question                                                | Expected Evidence                                                   |
-| ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| FR-01 | High     | An authorized inventory employee or store manager can upload inventory data as CSV (PDF is out of scope).                                                                                           | Staff must provide data to start the analysis.   | Does the system accept and parse a valid CSV?                      | A 50-row file loads with all rows parsed.                           |
-| FR-02 | High     | The system analyzes stock, units sold in 30 days, and profit margin when available.                                                                                                                 | Low-stock evaluation needs this data.            | Does the analysis use the available fields?                        | Output values match the uploaded file.                              |
-| FR-03 | High     | The Rules Engine flags items with 7 or fewer days of stock left (stock ÷ average daily sales over 30 days). Profit is displayed only.                                                               | The flag must use more than a fixed stock count. | Are items flagged by how fast they sell?                           | A fast and a slow seller with the same stock get different results. |
-| FR-04 | High     | Each flagged item gets a reorder recommendation.                                                                                                                                                    | Managers need a proposed action.                 | Does every flagged item get one?                                   | Every flagged item has a recommendation.                            |
-| FR-05 | High     | An AI model writes a 2–5 sentence justification citing the calculated data. A predefined template is used if the AI fails validation or times out.                                                  | Managers need to know why an item was flagged.   | Does each recommendation give a reason based on the uploaded data? | Each recommendation has a reason (AI or template).                  |
-| FR-06 | High     | The store manager can approve, reject, or modify each recommendation before any action is taken.                                                                                                    | The manager keeps final authority.               | Can the manager decide, and is the decision recorded?              | Statuses are saved correctly after each decision.                   |
-| FR-07 | Medium   | Missing fields are noted. Missing optional data (profit) still gives a recommendation. Missing or invalid name, stock, or 30-day sales gives an insufficient-data message and no AI recommendation. | Users need to know what information is missing.  | Does the system tell optional from required missing data?          | Both cases behave as described.                                     |
-| FR-08 | High     | Reorder quantity is max(0, average daily sales × 14 − current stock), rounded up. Zero sales and zero stock goes to the store manager with no quantity.                                             | Managers need a proposed quantity.               | Is the reorder quantity correct?                                   | Quantities match the formula (13.33 rounds up to 14).               |
+| ID    | Priority | Functional Requirement                                                                                                                                                                              | Source / Rationale                               | Validation Question                                                | Expected Evidence                                                                                                                 |
+| ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| FR-01 | High     | An authorized inventory employee or store manager can upload inventory data as CSV (PDF is out of scope).                                                                                           | Staff must provide data to start the analysis.   | Does the system accept and parse a valid CSV?                      | For CSV files like **demo_inventory.csv** and **synthetic_inventory_100.csv**, every row is either parsed or reported as invalid. |
+| FR-02 | High     | The system analyzes stock, units sold in 30 days, and profit margin when available.                                                                                                                 | Low-stock evaluation needs this data.            | Does the analysis use the available fields?                        | Output values match the uploaded file.                                                                                            |
+| FR-03 | High     | The Rules Engine flags items with 7 or fewer days of stock left (stock ÷ average daily sales over 30 days). Profit is displayed only.                                                               | The flag must use more than a fixed stock count. | Are items flagged by how fast they sell?                           | A fast and a slow seller with the same stock get different results.                                                               |
+| FR-04 | High     | Each flagged item gets a reorder recommendation.                                                                                                                                                    | Managers need a proposed action.                 | Does every flagged item get one?                                   | Every flagged item has a recommendation.                                                                                          |
+| FR-05 | High     | An AI model writes a 2–5 sentence justification citing the calculated data. A predefined template is used if the AI fails validation or times out.                                                  | Managers need to know why an item was flagged.   | Does each recommendation give a reason based on the uploaded data? | Each recommendation has a reason (AI or template).                                                                                |
+| FR-06 | High     | The store manager can approve, reject, or modify each recommendation before any action is taken.                                                                                                    | The manager keeps final authority.               | Can the manager decide, and is the decision recorded?              | Statuses are saved correctly after each decision.                                                                                 |
+| FR-07 | Medium   | Missing fields are noted. Missing optional data (profit) still gives a recommendation. Missing or invalid name, stock, or 30-day sales gives an insufficient-data message and no AI recommendation. | Users need to know what information is missing.  | Does the system tell optional from required missing data?          | Both cases behave as described.                                                                                                   |
+| FR-08 | High     | Reorder quantity is max(0, average daily sales × 14 − current stock), rounded up. Zero sales and zero stock goes to the store manager with no quantity.                                             | Managers need a proposed quantity.               | Is the reorder quantity correct?                                   | Quantities match the formula (13.33 rounds up to 14).                                                                             |
 
 ## 4.2 Non-Functional Requirements
 
@@ -175,15 +175,15 @@ Note: The project provides a login with two roles controls access, and every per
 
 ### 5.3 Components
 
-| #   | Component                  | Purpose                                               | Inputs → Outputs                                                               | Module                              |
-| --- | -------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------- |
-| 1   | Upload & Intake            | Read the CSV, record data problems, keep rows         | CSV file → inventory rows + data issues                                        | `csv_handler.py`, `main.py`         |
-| 2   | Rules Engine               | Stock days, low-stock flag, reorder quantity          | Valid rows → metrics (daily sales, days left, flag, quantity, missing fields)  | `rules_engine.py`                   |
-| 3   | AI Justification and Check | Explanation from facts, validation, template fallback | Calculated facts → checked justification (AI or template)                      | `justification.py`, `llm_client.py` |
-| 4   | Recommendations            | Create recommendations and track status               | Metrics + justification → pending recommendation with file, row, and upload ID | `recommendation.py`                 |
-| 5   | Review Workbench           | Manager decisions and review log                      | Manager action → new status + review log entry                                 | `review.py`, `review_cli.py`        |
-| 6   | Access Control             | Login, roles, permission checks, access log           | Username, password, or action → allow / deny + access log entry                | `access.py`                         |
-| 7   | Storage (optional)         | Save to Supabase                                      | Uploads, recommendations, decisions → saved rows (no supplier cost)            | `storage.py`, `schema.sql`          |
+| #   | Component                  | Purpose                                               | Inputs → Outputs                                                               | Module                                  |
+| --- | -------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------------- |
+| 1   | Upload & Intake            | Read the CSV, record data problems, keep rows         | CSV file → inventory rows + data issues                                        | **csv_handler.py**, **main.py**         |
+| 2   | Rules Engine               | Stock days, low-stock flag, reorder quantity          | Valid rows → metrics (daily sales, days left, flag, quantity, missing fields)  | **rules_engine.py**                     |
+| 3   | AI Justification and Check | Explanation from facts, validation, template fallback | Calculated facts → checked justification (AI or template)                      | **justification.py**, **llm_client.py** |
+| 4   | Recommendations            | Create recommendations and track status               | Metrics + justification → pending recommendation with file, row, and upload ID | **recommendation.py**                   |
+| 5   | Review Workbench           | Manager decisions and review log                      | Manager action → new status + review log entry                                 | **review.py**, **review_cli.py**        |
+| 6   | Access Control             | Login, roles, permission checks, access log           | Username, password, or action → allow / deny + access log entry                | **access.py**                           |
+| 7   | Storage (optional)         | Save to Supabase                                      | Uploads, recommendations, decisions → saved rows (no supplier cost)            | **storage.py**, **schema.sql**          |
 
 ### 5.4 Controls
 
@@ -194,7 +194,7 @@ Note: The project provides a login with two roles controls access, and every per
 | Rules control numbers    | Only the rules flag items or set quantities                                                                                               |
 | AI limits and validation | Fixed instructions kept separate from item data; 5 s per call, 15 s total; 2–5 sentences, only supplied numbers, no ordering instructions |
 | Human decision           | Manager review required; decided items locked; no function for placing orders                                                             |
-| Secrets                  | API key stays in `.env`; errors show only the error type                                                                                  |
+| Secrets                  | API key stays in **.env**; errors show only the error type                                                                                |
 
 ### 5.5 Alternatives Considered
 
@@ -222,35 +222,35 @@ I generated this AI text with Claude on 2026-10-05, before the prototype existed
 
 ### 6.1 Interfaces
 
-| ID   | Planned function         | Purpose                                                | Implemented as                                                      |
-| ---- | ------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------- |
-| I-01 | `upload_inventory_file`  | Upload and begin processing a CSV                      | `load_inventory`, after `require(user, "upload")`                   |
-| I-02 | `store_uploaded_rows`    | Store uploaded rows and data issues                    | No separate function; `load_inventory` returns rows kept in memory  |
-| I-03 | `get_item_rows`          | Retrieve inventory data                                | `filter_item` (hides supplier cost from employees)                  |
-| I-04 | `request_justification`  | Send calculated facts for an AI explanation            | `justify_many`, `build_facts`                                       |
-| I-05 | `generate_text`          | Call the external LLM API                              | `make_openai_llm`, `load_llm`                                       |
-| I-06 | `check_justification`    | Validate the generated explanation                     | `check_justification`                                               |
-| I-07 | `create_recommendation`  | Create a pending recommendation from calculated values | `create_recommendation`                                             |
-| I-08 | `list_recommendations`   | Display recommendations for review                     | `run_review_session`, `show_review_summary`                         |
-| I-09 | `submit_review_decision` | Record the Store Manager's decision                    | `review_recommendation`                                             |
-| I-10 | `authorize`              | Check user permissions                                 | `can`, `require`                                                    |
-| I-11 | `send_insufficient_item` | Handle items that lack required data                   | No separate function; `main.py` prints the message and skips the AI |
+| ID   | Planned function           | Purpose                                                | Implemented as                                                        |
+| ---- | -------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------- |
+| I-01 | **upload_inventory_file**  | Upload and begin processing a CSV                      | **load_inventory**, after **require(user, "upload")**                 |
+| I-02 | **store_uploaded_rows**    | Store uploaded rows and data issues                    | No separate function; **load_inventory** returns rows kept in memory  |
+| I-03 | **get_item_rows**          | Retrieve inventory data                                | **filter_item** (hides supplier cost from employees)                  |
+| I-04 | **request_justification**  | Send calculated facts for an AI explanation            | **justify_many**, **build_facts**                                     |
+| I-05 | **generate_text**          | Call the external LLM API                              | **make_openai_llm**, **load_llm**                                     |
+| I-06 | **check_justification**    | Validate the generated explanation                     | **check_justification**                                               |
+| I-07 | **create_recommendation**  | Create a pending recommendation from calculated values | **create_recommendation**                                             |
+| I-08 | **list_recommendations**   | Display recommendations for review                     | **run_review_session**, **show_review_summary**                       |
+| I-09 | **submit_review_decision** | Record the Store Manager's decision                    | **review_recommendation**                                             |
+| I-10 | **authorize**              | Check user permissions                                 | **can**, **require**                                                  |
+| I-11 | **send_insufficient_item** | Handle items that lack required data                   | No separate function; **main.py** prints the message and skips the AI |
 
-The Rules Engine is `calculate_inventory_metrics`. Optional saving uses `save_upload`, `save_recommendations`, and `save_review`.
+The Rules Engine is **calculate_inventory_metrics**. Optional saving uses **save_upload**, **save_recommendations**, and **save_review**.
 
 ### 6.2 Processing Rules
 
 | Rule              | Definition                                                                                            |
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
-| Daily sales       | `units_sold_30d / 30`                                                                                 |
-| Days of stock     | `current_stock / average_daily_sales`                                                                 |
-| Low-stock         | Flag when `days_left <= 7`                                                                            |
-| Reorder quantity  | `ceil(max(0, average_daily_sales * 14 - current_stock))`                                              |
+| Daily sales       | **units_sold_30d / 30**                                                                               |
+| Days of stock     | **current_stock / average_daily_sales**                                                               |
+| Low-stock         | Flag when **days_left <= 7**                                                                          |
+| Reorder quantity  | **ceil(max(0, average_daily_sales \* 14 - current_stock))**                                           |
 | Zero sales        | With stock: not flagged. With zero stock: flagged for manager review, no quantity, no AI or template. |
 | Insufficient data | Missing or invalid name, stock, or sales: reported and skipped                                        |
 | Profit            | Display only                                                                                          |
 
-Required CSV fields: `item_name`, `current_stock`, `units_sold_30d`. Optional: profit and supplier cost. Example: 10 units with 90 sold gives 3.3 days left, flagged, reorder 32; 10 units with 6 sold gives 50 days, not flagged. The pipeline assumes delivery in 7 days or less and does not track supplier lead times, so the manager adjusts quantities. The 7-day and 14-day values are prototype parameters tested only on synthetic data.
+Required CSV fields: **item_name**, **current_stock**, **units_sold_30d**. Optional: profit and supplier cost. Example: 10 units with 90 sold gives 3.3 days left, flagged, reorder 32; 10 units with 6 sold gives 50 days, not flagged. The pipeline assumes delivery in 7 days or less and does not track supplier lead times, so the manager adjusts quantities. The 7-day and 14-day values are prototype parameters tested only on synthetic data.
 
 ### 6.3 Data and Review Rules
 
@@ -284,25 +284,25 @@ CSV → inventory row → Rules Engine → flag + quantity → AI explanation or
 
 **Order:** The non-AI part was built and tested first: CSV intake, Rules Engine, recommendations, access control, manager review, then AI integration, then full timing and validation tests.
 
-**AI-assisted development boundaries:** Claude proposed code, tests, and report text. I reviewed each candidate, ran the tests, and made the final decisions on the thresholds, the roles, and what the AI is allowed to do. The AI only writes explanations and it never calculates numbers, flags items, or places orders.
+**AI-assisted development boundaries:** Claude proposed code, tests, and report text. I reviewed each, ran some tests, and made the final decisions on the thresholds, the roles, and what the AI is allowed to do. The AI only writes explanations and it never calculates numbers, flags items, or places orders for the store managers.
 
 ### 7.1 Tests
 
-Tests use pytest (`python -m pytest`) and all 117 tests passed. The AI tests use a fake AI function, so they need no API key or internet.
+Tests use pytest (**python -m pytest**) and all 117 tests passed. The AI tests use a fake AI function, so they need no API key or internet.
 
-| Test               | Expected Result                                                                     | Test file                                      |
-| ------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------- |
-| T-01: 50-item test | All recommendations for a 50-item CSV within 20 seconds                             | `test_performance.py` (simulated AI delay)     |
-| T-02: Rules        | Correct stock days, flags, and quantities                                           | `test_rules.py`                                |
-| T-03: Data quality | Missing data follows the insufficient-data rules                                    | `test_handler.py`                              |
-| T-04: AI           | Invalid or slow AI responses use the template                                       | `test_justification.py`, `test_llm_client.py`  |
-| T-05: Roles        | Users do only permitted actions and see permitted data                              | `test_access.py`                               |
-| T-06: Review       | Approve, reject, and modify work and are logged                                     | `test_review.py`                               |
-| T-07: Zero sales   | Zero sales with stock is not flagged; zero sales and zero stock goes to the manager | `test_rules.py`, `test_recommendation.py`      |
-| T-08: Invalid data | Negative or invalid values are marked invalid; no recommendation is made            | `test_handler.py`                              |
-| T-09: AI timeout   | When the AI is too slow, the template is used                                       | `test_justification.py`, `test_performance.py` |
+| Test               | Expected Result                                                                     | Test file                                          |
+| ------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------- |
+| T-01: 50-item test | All recommendations for a 50-item CSV within 20 seconds                             | **test_performance.py** (simulated AI delay)       |
+| T-02: Rules        | Correct stock days, flags, and quantities                                           | **test_rules.py**                                  |
+| T-03: Data quality | Missing data follows the insufficient-data rules                                    | **test_handler.py**                                |
+| T-04: AI           | Invalid or slow AI responses use the template                                       | **test_justification.py**, **test_llm_client.py**  |
+| T-05: Roles        | Users do only permitted actions and see permitted data                              | **test_access.py**                                 |
+| T-06: Review       | Approve, reject, and modify work and are logged                                     | **test_review.py**                                 |
+| T-07: Zero sales   | Zero sales with stock is not flagged; zero sales and zero stock goes to the manager | **test_rules.py**, **test_recommendation.py**      |
+| T-08: Invalid data | Negative or invalid values are marked invalid; no recommendation is made            | **test_handler.py**                                |
+| T-09: AI timeout   | When the AI is too slow, the template is used                                       | **test_justification.py**, **test_performance.py** |
 
-`test_storage.py` covers the optional Supabase saving with a fake client.
+**test_storage.py** covers the optional Supabase saving with a fake client.
 
 ### 7.2 Requirement Traceability
 
@@ -330,7 +330,7 @@ Tests use pytest (`python -m pytest`) and all 117 tests passed. The AI tests use
 
 | Area            | Planned in Assignment 2                    | Implemented                                                                                          | Difference                      |
 | --------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------- |
-| Input and rules | CSV validation, 7-day flag, 14-day reorder | `load_inventory`, `calculate_inventory_metrics`                                                      | As planned                      |
+| Input and rules | CSV validation, 7-day flag, 14-day reorder | **load_inventory**, **calculate_inventory_metrics**                                                  | As planned                      |
 | AI              | LLM to be chosen; one call per item        | OpenAI; parallel calls (8 at a time) within the same limits; stricter check; AI or TEMPLATE recorded | Provider chosen; parallel calls |
 | Manager review  | Approve, reject, modify with a reason      | Same; decided items locked; quantity validated                                                       | Added lock and quantity check   |
 | Access control  | Two roles, supplier cost hidden            | Login with two fixed demo accounts, access log                                                       | Added login and access log      |
@@ -356,17 +356,17 @@ Setup, run, and test steps are in the README of the repository (link at the top 
 
 I ran these checks with gpt-4.1-mini (Python 3.13). The table gives the result of each run. The full terminal output is in [https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md](https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md) in the repository.
 
-| #   | Run                                                       | Result                                                                                                                                                                                                       | Tests                        |
-| --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
-| 1   | `python -m pytest`                                        | 117 passed in 3.43 seconds                                                                                                                                                                                   | T-01 to T-09                 |
-| 2   | `demo_inventory.csv`, AI on                               | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                                                                                                 | T-02, T-03, T-04, T-07, T-08 |
-| 3   | Employee login (the run in row 2)                         | Review denied and logged as `denied`. No supplier cost shown.                                                                                                                                                | T-05                         |
-| 4   | Manager review (AI on, Supabase on)                       | 6 pending → 3 approved, 1 rejected, 2 modified (Desk Lamp 16 → 36; Soccer Ball no quantity → 30). All 6 decisions and reasons appear in the review log.                                                      | T-06                         |
-| 5   | No `OPENAI_API_KEY`                                       | AI off, AI = 0, TEMPLATE = 5. The run completed normally.                                                                                                                                                    | T-04, T-09                   |
-| 6   | `synthetic_inventory_100.csv` with OpenAI (`time_run.py`) | 100 items, 30 flagged (25 with explanations, 5 manager review). AI = 25, TEMPLATE = 0, no fallbacks. Total time 7.0 seconds in one run.                                                                      | T-01                         |
-| 7   | Supabase saving (optional)                                | `Saving to Supabase: ON`. After the manager review in row 4, the tables held 1 upload, 6 recommendations, and 6 review log rows. No table has a `supplier_cost` column, since it is treated as confidential. | -                            |
+| #   | Run                                                           | Result                                                                                                                                                                                                           | Tests                        |
+| --- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| 1   | **python -m pytest**                                          | 117 passed in 3.43 seconds                                                                                                                                                                                       | T-01 to T-09                 |
+| 2   | **demo_inventory.csv**, AI on                                 | 13 items, 2 invalid, 5 low-stock, 1 manager review, 6 recommendations. AI = 5, TEMPLATE = 0.                                                                                                                     | T-02, T-03, T-04, T-07, T-08 |
+| 3   | Employee login (the run in row 2)                             | Review denied and logged as **denied**. No supplier cost shown.                                                                                                                                                  | T-05                         |
+| 4   | Manager review (AI on, Supabase on)                           | 6 pending → 3 approved, 1 rejected, 2 modified (Desk Lamp 16 → 36; Soccer Ball no quantity → 30). All 6 decisions and reasons appear in the review log.                                                          | T-06                         |
+| 5   | No **OPENAI_API_KEY**                                         | AI off, AI = 0, TEMPLATE = 5. The run completed normally.                                                                                                                                                        | T-04, T-09                   |
+| 6   | **synthetic_inventory_100.csv** with OpenAI (**time_run.py**) | 100 items, 30 flagged (25 with explanations, 5 manager review). AI = 25, TEMPLATE = 0, no fallbacks. Total time 7.0 seconds in one run.                                                                          | T-01                         |
+| 7   | Supabase saving (optional)                                    | **Saving to Supabase: ON**. After the manager review in row 4, the tables held 1 upload, 6 recommendations, and 6 review log rows. No table has a **supplier_cost** column, since it is treated as confidential. | -                            |
 
-**Sample run (manager, Run 4, condensed).** The full output is in `docs/validation-evidence.md`.
+**Sample run (manager, Run 4, condensed).** The full output is in **docs/validation-evidence.md**.
 
 ```
 > python main.py data\demo_inventory.csv
@@ -417,7 +417,7 @@ The Low-Stock Detection Pipeline is a working prototype that helps small retail 
 **AI Citations** (examples of prompts used):
 
 - Claude (Anthropic). Accessed 2026-09-23. Prompt: "This is my initial draft. Based on the requirements for the deliverable from the previous PDF, is my draft good. Give me suggestions for improvement." https://claude.ai/
-- Claude (Anthropic), Claude desktop app. Accessed 2026-10-03. Prompt: "I have now attached my completed Assignment 1. Use the `cen4010-solution-design` skill and the Assignment 2 materials already in this Project. Treat Assignment 1 as the established baseline..."
+- Claude (Anthropic), Claude desktop app. Accessed 2026-10-03. Prompt: "I have now attached my completed Assignment 1. Use the cen4010-solution-design skill and the Assignment 2 materials already in this Project. Treat Assignment 1 as the established baseline..."
 - Claude (Anthropic), Claude desktop app. Accessed 2026-10-03. Prompt: "The current diagram is too dense when rendered... please redesign Section 6 for visual readability..."
 - Claude (Anthropic), Claude desktop app. Accessed 2026-10-05. Prompt: generate a 2–5 sentence justification for a flagged item using only the supplied calculated facts (AA Batteries 4-pack example in Section 6.5).
 - Claude (Anthropic), Claude Code. Accessed 2026-11-28. Prompt: "update my rules_engine.py so that it reflects my actual rules for my pipeline" https://claude.ai/

@@ -1,8 +1,6 @@
 # Low-Stock Detection Pipeline
 
-A small Python prototype for retail inventory. **Rules calculate, AI explains, a human approves.**
-
-It reads an inventory CSV, flags items that will run out within 7 days, suggests a reorder quantity, and lets the Store Manager approve, reject, or modify each suggestion. It never places orders.
+A Python prototype for retail inventory. It reads an inventory CSV, flags items that will run out within 7 days, suggests a reorder quantity, and lets the Store Manager approve, reject, or modify each suggestion. It never places orders.
 
 Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jose Olascoaga.
 
@@ -21,7 +19,7 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 
 The AI never changes a number. Supplier cost is never sent to the AI and is hidden from the employee role.
 
-## GIFS
+## DEMO GIFS
 
 Employee Account and Supabase
 
@@ -123,7 +121,7 @@ The tests use a fake AI, so they need no API key or internet.
 
 ## Optional: save results to Supabase
 
-Off by default. To turn it on, create a Supabase project, run `schema.sql` once in its SQL Editor, `pip install supabase` (already in `requirements.txt`), and add these to `.env` using the **anon** key (never the service-role key):
+Off by default. To turn it on, create a Supabase project, run `schema.sql` once in its SQL Editor, and add these to `.env` using the **anon** key (never the service-role key):
 
 ```
 SUPABASE_URL=https://your-project.supabase.co
@@ -131,6 +129,8 @@ SUPABASE_KEY=your-anon-key
 ```
 
 The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. The database rules are prototype-only: anyone holding the key can read and write the tables, and roles are enforced by the program, not the database.
+
+Note: You do not need to `pip install supabase` since it is in the requirements.txt
 
 ## Files
 
@@ -147,7 +147,7 @@ The program then prints `Saving to Supabase: ON`. Supplier cost is never saved. 
 
 ## AI assistance
 
-AI was used to develop the README instructions. I started from my intial draft and AI just made it better and reworded it differently. I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report.
+AI was used to develop the README instructions. AI gave me the initial draft baased on my report and code files. I modified the README and then asked AI to adjust my wording and improve clarity. I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report.
 
 ## Validation evidence
 
