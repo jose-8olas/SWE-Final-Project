@@ -61,11 +61,9 @@ pip install -r requirements.txt
 
 **3. Add your settings**
 
-```powershell
-copy .env.example .env
-```
+Use the `.env.example` and rename it to `.env`.
 
-Open `.env` and set your OpenAI key. Never commit `.env`.
+Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not wanted commited.
 
 ```
 OPENAI_API_KEY=your-key-here
