@@ -5,6 +5,7 @@ A Python prototype for retail inventory. It reads an inventory CSV, flags items 
 Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jose Olascoaga.
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
+- Repository: https://github.com/jose-8olas/SWE-Final-Project
 - Demo video: https://youtu.be/y-320Yri5OA or click below to view video as well
 
 [![Demo video](https://img.youtube.com/vi/y-320Yri5OA/0.jpg)](https://youtu.be/y-320Yri5OA)
