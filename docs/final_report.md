@@ -1,10 +1,8 @@
-# Low-Stock Detection Pipeline
+# Low-Stock Detection Pipeline Final Report
 
 **Date:** 12/1/2026 | **Author:** Jose Olascoaga (jolascoaga2022@fau.edu) | **Course:** CEN 5035-042 Principles of Software Engineering
 
-**Assignment:** Final Project — Updated Solution Design Report (originally Assignment 2)
-
-**GitHub:** [https://github.com/jose-8olas/SWE-Final-Project](https://github.com/jose-8olas/SWE-Final-Project) | **Demo video:** [Watch the demo](PASTE-YOUR-VIDEO-LINK-HERE)
+**GitHub:** [https://github.com/jose-8olas/SWE-Final-Project](https://github.com/jose-8olas/SWE-Final-Project) | **Demo video:** [https://youtu.be/y-320Yri5OA](https://youtu.be/y-320Yri5OA)
 
 Note: This report updates Assignment 2 to match the prototype I built. I modified sections to make it shorter than my previous version.
 
@@ -14,11 +12,11 @@ Note: This report updates Assignment 2 to match the prototype I built. I modifie
 
 Retail businesses depend on accurate, timely inventory tracking to avoid unavailability of products and loss in sales. Currently, authorized inventory employees check inventory records manually to determine when items need to be reordered. This manual review can be very inconsistent, as employees and managers may miss items that decrease in stock quickly, which results in delayed deliveries, loss in sales, and customers turning to nearby store competitors. I identified this problem through observation of common retail inventory workflows, where inventory decisions rely on manual spreadsheet or system checks rather than proactive monitoring.
 
-I propose the Low-Stock Detection Pipeline, an AI-enabled system that analyzes uploaded inventory data such as stock levels, sales, and profit, and flags items that meet a low-stock condition and generates reorder recommendations with an explanation. A fixed stock-count threshold is not sufficient on its own. This is why I decided to take into account that two products with identical stock levels can have very different urgency depending on how quickly each one sells. The system will evaluate stock, sales velocity, and other available factors rather than solely relying on a threshold number. It is the store manager's responsibility to approve, reject, or modify every recommendation before ordering more products. This system will not automatically place orders. Instead, it will only serve as a low-stock inventory advisor to store managers. Additionally, this report will encompass analysis of inventory and generated recommendations from the provided data. The pipeline will not deal with automatic reordering and real-time data, as it is out of the scope of this project.
+I propose the Low-Stock Detection Pipeline, an AI system that analyzes uploaded inventory data such as stock levels, sales, and profit, and flags items that meet a low-stock condition and generates reorder recommendations with an explanation. A fixed stock-count threshold is not sufficient on its own. This is why I decided to take into account that two products with identical stock levels can have very different urgency depending on how quickly each one sells. The system will evaluate stock, daily sales, and other available factors rather than solely relying on a threshold number. It is the store manager's responsibility to approve, reject, or modify every recommendation before ordering more products. This system only serve as a low-stock inventory advisor. Additionally, this report will encompass analysis of inventory and generated recommendations from the provided data. The pipeline will not deal with automatic reordering and real-time data, as it is out of the scope of this project.
 
 **Major constraints:** The system relies on data manually uploaded by user (CSV) rather than a live inventory. The data will be synthetic and we will not use real-live data. Also, all reorder decisions fall under store manager's authority.
 
-**Proposed Approach:** The Low-Stock Detection Pipeline goes beyond a basic low-stock alert by evaluating stock levels, sales velocity, and other available information rather than relying only on a simple threshold. The pipeline also handles incomplete inventory data by identifying missing information. When optional data such as profit is unavailable, the system can still generate a recommendation using the required inventory data. When key data such as item name, current stock, or 30-day sales is missing or invalid, the system states that a reliable recommendation cannot be calculated. Other approaches may rely on just a basic threshold, while other systems are fully automated. My approach takes different approach by taking into account factors like sales velocity and other information to generate recommendations. However, the final decsion falls under the store manager for human review.
+**Proposed Approach:** The Low-Stock Detection Pipeline goes beyond a basic low-stock alert by evaluating stock levels, daily sales, and other available information rather than relying only on a simple threshold. The pipeline also handles incomplete inventory data by identifying missing information. When optional data such as profit is unavailable, the system can still generate a recommendation using the required inventory data. When key data such as item name, current stock, or 30-day sales is missing or invalid, the system states that a reliable recommendation cannot be calculated. Other approaches may rely on just a basic threshold, while other systems are fully automated. My approach takes different approach by taking into account factors like daily sales and other information to generate recommendations. However, the final decsion falls under the store manager for human review.
 
 **Proposed Architecture:** The Low-Stock Detection Pipeline primarily follows the Decision Intelligence Agentic AI Pipeline architecture from the Guide to Canonical Architectures Document. Also, the pipeline follows some aspects of the Data Intelligence Agentic AI Pipeline architecture because it analyzes uploaded data, such as sales, profit, and stock quantity. However, one important distinction is that the decision to order more inventory lies with the store manager. Outside factors, such as holiday weeks or promotions, affect the final decision.
 
@@ -28,7 +26,7 @@ I propose the Low-Stock Detection Pipeline, an AI-enabled system that analyzes u
 
 Retail stores must continuously track inventory to ensure products remain available for customers. Currently, Authorized Inventory Employees check inventory records to determine how much stock remains for each product. This manual review process is inconsistent. Because checks depend on staff remembering to review records regularly, items meeting a low-stock condition can go unnoticed for days. When a product becomes unavailable, customers who want it cannot purchase it and are likely to buy from a competitor instead. This results in lost sales and can also affect customer loyalty.
 
-A simple fixed stock-count threshold is not, by itself, a signal of urgency. Two products with the same remaining stock can represent very different levels of risk depending on how frequently each one is purchased. For example, an item that does not sell quickly, with 10 units left may not need attention for weeks, while an item that sells out quickly within days, with the same number of units remaining may sell out within a day. A meaningful low-stock condition therefore needs to account for stock level relative to sales velocity (how frequently the product is bought). Profit is shown when available but does not affect the condition.
+A simple fixed stock-count threshold is not, by itself, a signal of urgency. Two products with the same remaining stock can represent very different levels of risk depending on how frequently each one is purchased. For example, an item that does not sell quickly, with 10 units left may not need attention for weeks, while an item that sells out quickly within days, with the same number of units remaining may sell out within a day. A meaningful low-stock condition therefore needs to account for stock level relative to daily sales. Profit is shown when available but does not affect the condition.
 
 Additionally, research on retail inventory practices provides a baseline for how inventory is monitored in retail environments. The research article _On the Measurement of Inventory Record Inaccuracies_ describes several inventory-audit methods reported by retailers, including gap scans that may be performed daily or weekly to identify and investigate shelf stockouts and cycle counts that may be performed weekly or monthly for selected products (Glock et al., 2025). These practices demonstrate that inventory monitoring can involve recurring checks of inventory records and physical stock. However, recurring checks may not continuously evaluate the risk associated with fast-moving products. The store manager reviews every recommendation the pipeline produces. The store manager may approve, reject, or modify each recommendation, and is the only stakeholder authorized to act on it. The pipeline does not place orders on its own. This retained human authority ensures that final purchasing decisions, which carry financial risk, remain with a human who can weigh factors the system may not capture, such as an upcoming promotion, product delivery delays, or a seasonal demand shift.
 
@@ -52,7 +50,7 @@ Additionally, I reviewed publicly available retail operations guidance and indus
 ### 3.1 Current Workflow
 
 <div align="center">
-<div style="max-width: 1100px; margin: 0 auto;">
+<div style="max-width: 700px; margin: 0 auto;">
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 22, 'curve': 'basis', 'padding': 8}, 'themeVariables': {'fontSize': '22px'}}}%%
@@ -81,7 +79,7 @@ Checks depend on staff remembering to review records, so fast-moving items can b
 ### 3.2 Proposed Workflow
 
 <div align="center">
-<div style="max-width: 900px; margin: 0 auto;">
+<div style="max-width: 700px; margin: 0 auto;">
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 14, 'rankSpacing': 22, 'curve': 'basis', 'padding': 8}, 'themeVariables': {'fontSize': '22px'}}}%%
@@ -110,7 +108,11 @@ flowchart LR
 
 _Legend: blue/purple = human roles, teal = AI system processing, gray = decision/endpoint, red = insufficient data (AI skipped)._
 
----
+### 3.3 Solution Architecture (Implemented Prototype)
+
+<img src="figure-5-1-architecture.png" alt="Figure 3.3 Solution Architecture" width="600">
+
+**Figure 3.3:** Solution architecture of the implemented prototype. Section 5 explains each part.
 
 ## 4 Requirement Analysis
 
@@ -126,8 +128,6 @@ _Legend: blue/purple = human roles, teal = AI system processing, gray = decision
 | FR-06 | High     | The store manager can approve, reject, or modify each recommendation before any action is taken.                                                                                                    | The manager keeps final authority.               | Can the manager decide, and is the decision recorded?              | Statuses are saved correctly after each decision.                   |
 | FR-07 | Medium   | Missing fields are noted. Missing optional data (profit) still gives a recommendation. Missing or invalid name, stock, or 30-day sales gives an insufficient-data message and no AI recommendation. | Users need to know what information is missing.  | Does the system tell optional from required missing data?          | Both cases behave as described.                                     |
 | FR-08 | High     | Reorder quantity is max(0, average daily sales × 14 − current stock), rounded up. Zero sales and zero stock goes to the store manager with no quantity.                                             | Managers need a proposed quantity.               | Is the reorder quantity correct?                                   | Quantities match the formula (13.33 rounds up to 14).               |
-
----
 
 ## 4.2 Non-Functional Requirements
 
@@ -155,18 +155,23 @@ The pipeline uses Decision Intelligence with some Data Intelligence elements (CS
 
 Note: The project provides a login with two roles controls access, and every permission check goes in an access log.
 
-<img src="figure-6-1-architecture.png" alt="Figure 6.1 Solution Architecture" width="400">
-
-**Figure 6.1:** Solution architecture of the implemented prototype.
-
 ### 5.2 How Does the System Work?
 
 1. The user logs in
 2. The user generates a CSV and it is uploaded.
-3. The Rules Engine calculates daily sales, days of stock, and reorder quantity. Items with 7 or fewer days are flagged. Rows with missing required data get an insufficient-data message and skip the AI.
+3. The Rules Engine calculates daily sales, days of stock, and reorder quantity. Items with 7 or fewer days are flagged.
 4. Flagged items go to the AI in parallel. Each answer is checked, and failed, slow, or invalid answers use the template. The source (AI or template) is saved.
 5. Each recommendation is saved as **Pending review** with its file name, row, and upload ID.
 6. The store manager approves, rejects, or modifies it (a modification needs a reason). Every decision is logged and will be reflected in Supabase if configured.
+
+**Exception Paths**
+
+- If a required value is missing or negative, the system will return a message clarifying that it has insufficient data and will skip the AI section.
+- If the AI fails or is too slow, it will default to the template.
+- If an item has zero stock and zero sales, it is sent to the store manager for review with no reorder quantity and no days left, because neither can be calculated.
+- If the user has no OpenAI key, then the system will run without AI and use the built-in template.
+- If an employee logs in, they will not be able to approve, modify, or reject recommendations and they are denied access to these actions.
+- If Supabase is not set up, the results will stay local. When the program ends they will not be saved.
 
 ### 5.3 Components
 
@@ -193,14 +198,14 @@ Note: The project provides a login with two roles controls access, and every per
 
 ### 5.5 Alternatives Considered
 
-| Alternative                         | Reason Not Chosen                                                                                                                                                            |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fixed stock-count alert             | Ignores how quickly an item sells                                                                                                                                            |
-| Automated ordering                  | Removes the required store manager decision                                                                                                                                  |
-| AI decides everything               | Numbers become less predictable and harder to validate                                                                                                                       |
-| One AI call at a time               | Tried first; only 9 to 12 of 25 items got AI text within 15 seconds. Parallel calls fixed it.                                                                                |
-| Database (SQLite) as the main store | Rejected in Assignment 2 to stay simple. Supabase saving is an optional extra; the program works without it.                                                                 |
-| Existing inventory/POS alerts       | May already support reorder levels and sales trends. This prototype combines sales-velocity rules, traceable recommendations, AI explanations, and mandatory manager review. |
+| Alternative                         | Reason Not Chosen                                                                                                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fixed stock-count alert             | Ignores how quickly an item sells                                                                                                                                                                                         |
+| Automated ordering                  | Removes the required store manager decision                                                                                                                                                                               |
+| AI decides everything               | Numbers become less predictable and harder to validate                                                                                                                                                                    |
+| One AI call at a time               | Tried first with the default model (gpt-5.5), but only a few items got AI text within 15 seconds and then did not generate for the rest. I switched to gpt-4.1-mini and then all flagged items got the generated AI text. |
+| Database (SQLite) as the main store | Rejected it in Assignment 2 to stay simple. Supabase saving is an optional extra; the program works without it.                                                                                                           |
+| Existing inventory/POS alerts       | May already support reorder levels and sales trends. This prototype combines daily-sales rules, traceable recommendations, AI explanations, and mandatory manager review.                                                 |
 
 **What makes this different:** What makes the pipeline different from other software is that it uses a combination of existing components. The current pipeline that was developed in this project combines a Rules Engine and AI component. This pipeline considers days of stock, quanity, and other factors. Existing software can also use sales trends (Blue Link ERP, n.d.), so the difference is the combination of existing components.
 
@@ -279,6 +284,8 @@ CSV → inventory row → Rules Engine → flag + quantity → AI explanation or
 
 **Order:** The non-AI part was built and tested first: CSV intake, Rules Engine, recommendations, access control, manager review, then AI integration, then full timing and validation tests.
 
+**AI-assisted development boundaries:** Claude proposed code, tests, and report text. I reviewed each candidate, ran the tests, and made the final decisions on the thresholds, the roles, and what the AI is allowed to do. The AI only writes explanations and it never calculates numbers, flags items, or places orders.
+
 ### 7.1 Tests
 
 Tests use pytest (`python -m pytest`) and all 117 tests passed. The AI tests use a fake AI function, so they need no API key or internet.
@@ -331,15 +338,23 @@ Tests use pytest (`python -m pytest`) and all 117 tests passed. The AI tests use
 | Tests           | T-01 to T-09                               | 117 pytest tests; T-01 uses a simulated AI delay                                                     | Real timing in Section 10       |
 | Ordering        | Never                                      | No function for it exists                                                                            | As planned                      |
 
+**Changes made after implementation evidence**
+
+1. I switched the AI model to gpt-4.1-mini and made the calls parallel because the default model recommended by Claude did not generate explanations for all flagged items. After the change, all flagged items got AI text.
+2. I added a login and an access log to enforce roles. There is a manager account and an employee account. Employees can upload and view data, but they cannot approve, reject, or modify recommendations. When an employee tried to review, it was denied and logged.
+3. I added Supabase as an extra feature. Without it, the program runs locally, and when it ends all data is lost. With it, the results are saved.
+
 ## 9. Implementation Process
 
-The prototype is a command-line Python program. First, I built the initial Python files to generate the CSV and the rules engine. Later, I implemented other Python files, such as the recommendations file, review file, access control file, and other crucial files. I asked Claude to develop test files for me for each file's functionality, and I reviewed them. Some tests did not work as expected, so I had to investigate and communicate with Claude about potential reasons for failure. One problem I encountered is that the AI would generate a recommendation for one item but fail to do so for the rest of the items, so I had to use a different model and configure the LLM API key differently in my code.
+The prototype is a command-line Python program. First, I built the initial Python files to generate the CSV and the rules engine. Additionally, I built the non-AI parts and tested them before setting up the AI. I implemented the recommendations file, review file, access control file, and other crucial files. I asked Claude to develop test files for me for each file's functionality, and I reviewed them. Some tests did not work as expected, so I had to investigate and communicate with Claude about potential reasons for failure.
 
-**Run it** (full steps in the README): `pip install -r requirements.txt`, copy `.env.example` to `.env` and add the OpenAI key, run `python main.py data\demo_inventory.csv`, and test with `python -m pytest`. Demo accounts (prototype only): `manager` / `manager123` and `employee` / `employee123`. Data: `demo_inventory.csv` (13 rows with bad and zero-sales cases) and `synthetic_inventory_100.csv`.
+After that, I worked on the AI step and added Supabase saving as an extra feature, and I ran tests on it as well. I made the final decisions on the thresholds, the roles of managers and employees, and what the AI is allowed to do. One problem I encountered is that the AI would generate a recommendation for only a few items but fail to do so for the rest of the items, so I had to use a different model in my code.
+
+Setup, run, and test steps are in the README of the repository (link at the top of this report).
 
 ## 10. Validation Evidence
 
-I ran these checks with `gpt-4.1-mini` (Python 3.13). The table gives the result of each run. The full terminal output is in [https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md](https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md) in the repository.
+I ran these checks with gpt-4.1-mini (Python 3.13). The table gives the result of each run. The full terminal output is in [https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md](https://github.com/jose-8olas/SWE-Final-Project/blob/main/docs/validation-evidence.md) in the repository.
 
 | #   | Run                                                       | Result                                                                                                                                                                                                       | Tests                        |
 | --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
@@ -389,19 +404,15 @@ Justification sources: AI = 5 | TEMPLATE = 0
 - The 7-day and 14-day values are fixed, and supplier lead times are not modeled.
 - AI text sometimes has small wording problems (for example words stuck together), and the template writes "1 units" for one unit.
 
-**Human authority:** The system cannot place orders. Every recommendation stays pending until the store manager decides, and the AI never changes a number.
-
-**Next steps:** real accounts with Supabase Auth and per-role database rules, a simple web page, and a test with a real store manager will be very helpful to test the pipeline.
-
 ## Conclusion
 
-The Low-Stock Detection Pipeline is a working prototype that helps small reatil stores detect items that are low-stock and help decide for future product reorder. The pipeline incorporates a Rules Engine that helps with calculations, such as days of stock left and daily sales. The AI componenet helps write the recommendations for each item. Finally, the store manager will be responsible for the final decision to modify, approve, or reject the recommendation.
-
----
+The Low-Stock Detection Pipeline is a working prototype that helps small retail stores detect items that are low-stock and help decide for future product reorder. The pipeline incorporates a Rules Engine that helps with calculations, such as days of stock left and daily sales. The AI componenet helps write the explanation for each item. Finally, the store manager will be responsible for the final decision to modify, approve, or reject the recommendation.
 
 ## Notes on AI Assistance
 
 **Final Project AI Assistance:** I used Claude (in Claude Code) to help build and test the prototype and update this report. I started from my own design and first version of my report. I gradually implemented generated text from Claude. I would look over and analyze the text from Claude and modify any part of the generated text that did not follow the requirements of my pipeline. Additionally, for the code section, I started off by creating the code myself and using Claude as a coding assistant. I would prompt Claude to suggest optimal and improved code. I tested the generated code and implemented it in my code files.
+
+**Rejected or revised AI output:** I did encounter some AI output that did not work well for me is that it recommedned me to call AI every time for each item. The intial modle that was recommended to me was gpt 5.5. However, this approached did not work as the AI did not generate AI text for all the flagged ietms. I decided to chnage the model to gpt-4.1-mini after that problem. Some of Claude's tests did fail, so I had to investifate and look into the failures and why they happened. Additionally, when I tried connecting Supabase to my system, I couldn't since the AI gave me bad starter code that I had builded on top of it. However, I fixed the issues by looking back in the code and giving AI context of my code to help me solve the issues. I validated my results and ran tests by using my sample CSV files I created and uploading them.
 
 **AI Citations** (examples of prompts used):
 
@@ -417,10 +428,7 @@ The Low-Stock Detection Pipeline is a working prototype that helps small reatil 
 
 ## References
 
-Glock, C. H., Syntetos, A. A., & Rekik, Y. (2025). On the measurement of inventory record inaccuracies. _The International Review of Retail, Distribution and Consumer Research_, 1–28. https://doi.org/10.1080/09593969.2025.2608729
-
-Nichols, M. (2024, December 12). _How retailers can master inventory challenges to achieve operational efficiency in 2025_. National Retail Federation. https://nrf.com/blog/how-retailers-can-master-inventory-challenges-to-achieve-operational-efficiency-in-2025
-
-Saha, S., & Sethiya, S. (2024, December 4). _It's a record year for holiday shopping—can your retail fulfillment keep up?_ IBM. https://www.ibm.com/think/insights/holiday-shopping-retail-fulfillment
-
-Blue Link ERP. (n.d.). Disadvantages of low inventory levels. https://www.bluelinkerp.com/blog/disadvantages-low-inventory-levels/
+- Glock, C. H., Syntetos, A. A., & Rekik, Y. (2025). On the measurement of inventory record inaccuracies. _The International Review of Retail, Distribution and Consumer Research_, 1–28. https://doi.org/10.1080/09593969.2025.2608729
+- Nichols, M. (2024, December 12). _How retailers can master inventory challenges to achieve operational efficiency in 2025_. National Retail Federation. https://nrf.com/blog/how-retailers-can-master-inventory-challenges-to-achieve-operational-efficiency-in-2025
+- Saha, S., & Sethiya, S. (2024, December 4). _It's a record year for holiday shopping—can your retail fulfillment keep up?_ IBM. https://www.ibm.com/think/insights/holiday-shopping-retail-fulfillment
+- Blue Link ERP. (n.d.). Disadvantages of low inventory levels. https://www.bluelinkerp.com/blog/disadvantages-low-inventory-levels/
