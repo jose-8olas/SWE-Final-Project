@@ -39,7 +39,7 @@ Manager Account on Supabase
 
 The pipeline consists of three main parts. Firstly, it has a Rules Engine component. This consists of calculations that will be used for the recommendations. Next, we have the AI part. This consists of creating the AI explanation for each item. Lastly, the final component involves the store manager reviewing the recommendations. For example, he or she can approve, modify, or reject them.
 
-![Architecture diagram](docs/figure-6-1-architecture.png)
+![Architecture diagram](docs/figure-5-1-architecture.png)
 
 ## Run it (step by step)
 
