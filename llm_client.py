@@ -6,7 +6,7 @@ only when needed, so the rest of the program still runs without them (template o
 """
 import os
 
-DEFAULT_MODEL = "gpt-5.5"      # override with the OPENAI_MODEL environment variable
+DEFAULT_MODEL = "gpt-4.1-mini"      # override with the OPENAI_MODEL environment variable
 MAX_OUTPUT_TOKENS = 500        # generous: reasoning models count thinking tokens too
 
 
