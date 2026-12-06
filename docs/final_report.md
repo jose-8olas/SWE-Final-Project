@@ -1,6 +1,6 @@
 # Low-Stock Detection Pipeline Final Report
 
-**Date:** 12/1/2026 | **Author:** Jose Olascoaga (jolascoaga2022@fau.edu) | **Course:** CEN 5035-042 Principles of Software Engineering
+**Date:** 12/6/2026 | **Author:** Jose Olascoaga (jolascoaga2022@fau.edu) | **Course:** CEN 5035-042 Principles of Software Engineering
 
 **GitHub:** [https://github.com/jose-8olas/SWE-Final-Project](https://github.com/jose-8olas/SWE-Final-Project) | **Demo video:** [https://youtu.be/oVgbgXcNKC0](https://youtu.be/oVgbgXcNKC0)
 
@@ -12,11 +12,11 @@ Note: This report updates Assignment 2 to match the prototype I built. I modifie
 
 Retail businesses depend on accurate, timely inventory tracking to avoid unavailability of products and loss in sales. Currently, authorized inventory employees check inventory records manually to determine when items need to be reordered. This manual review can be very inconsistent, as employees and managers may miss items that decrease in stock quickly, which results in delayed deliveries, loss in sales, and customers turning to nearby store competitors. I identified this problem through observation of common retail inventory workflows, where inventory decisions rely on manual spreadsheet or system checks rather than proactive monitoring.
 
-I propose the Low-Stock Detection Pipeline, an AI system that analyzes uploaded inventory data such as stock levels, sales, and profit, and flags items that meet a low-stock condition and generates reorder recommendations with an explanation. A fixed stock-count threshold is not sufficient on its own. This is why I decided to take into account that two products with identical stock levels can have very different urgency depending on how quickly each one sells. The system will evaluate stock, daily sales, and other available factors rather than solely relying on a threshold number. It is the store manager's responsibility to approve, reject, or modify every recommendation before ordering more products. This system only serve as a low-stock inventory advisor. Additionally, this report will encompass analysis of inventory and generated recommendations from the provided data. The pipeline will not deal with automatic reordering and real-time data, as it is out of the scope of this project.
+I propose the Low-Stock Detection Pipeline, an AI system that analyzes uploaded inventory data such as stock levels, sales, and profit, and flags items that meet a low-stock condition and generates reorder recommendations with an explanation. A fixed stock-count threshold is not sufficient on its own. This is why I decided to take into account that two products with identical stock levels can have very different urgency depending on how quickly each one sells. The system will evaluate stock, daily sales, and other available factors rather than solely relying on a threshold number. It is the store manager's responsibility to approve, reject, or modify every recommendation before ordering more products. This system will only serve as a low-stock inventory advisor. Additionally, this report will encompass analysis of inventory and generated recommendations from the provided data. The pipeline will not deal with automatic reordering and real-time data, as it is out of the scope of this project.
 
 **Major constraints:** The system relies on data manually uploaded by user (CSV) rather than a live inventory. The data will be synthetic and we will not use real-live data. Also, all reorder decisions fall under store manager's authority.
 
-**Proposed Approach:** The Low-Stock Detection Pipeline goes beyond a basic low-stock alert by evaluating stock levels, daily sales, and other available information rather than relying only on a simple threshold. The pipeline also handles incomplete inventory data by identifying missing information. When optional data such as profit is unavailable, the system can still generate a recommendation using the required inventory data. When key data such as item name, current stock, or 30-day sales is missing or invalid, the system states that a reliable recommendation cannot be calculated. Other approaches may rely on just a basic threshold, while other systems are fully automated. My approach takes different approach by taking into account factors like daily sales and other information to generate recommendations. However, the final decsion falls under the store manager for human review.
+**Proposed Approach:** The Low-Stock Detection Pipeline goes beyond a basic low-stock alert by evaluating stock levels, daily sales, and other available information rather than relying only on a simple threshold. The pipeline also handles incomplete inventory data by identifying missing information. When optional data such as profit is unavailable, the system can still generate a recommendation using the required inventory data. When key data such as item name, current stock, or 30-day sales is missing or invalid, the system states that a reliable recommendation cannot be calculated. Other approaches may rely on just a basic threshold, while other systems are fully automated. My approach is different because it takes into account factors like daily sales and other information to generate recommendations. However, the final decsion falls under the store manager for human review.
 
 **Proposed Architecture:** The Low-Stock Detection Pipeline primarily follows the Decision Intelligence Agentic AI Pipeline architecture from the Guide to Canonical Architectures Document. Also, the pipeline follows some aspects of the Data Intelligence Agentic AI Pipeline architecture because it analyzes uploaded data, such as sales, profit, and stock quantity. However, one important distinction is that the decision to order more inventory lies with the store manager. Outside factors, such as holiday weeks or promotions, affect the final decision.
 
@@ -26,7 +26,7 @@ I propose the Low-Stock Detection Pipeline, an AI system that analyzes uploaded 
 
 Retail stores must continuously track inventory to ensure products remain available for customers. Currently, Authorized Inventory Employees check inventory records to determine how much stock remains for each product. This manual review process is inconsistent. Because checks depend on staff remembering to review records regularly, items meeting a low-stock condition can go unnoticed for days. When a product becomes unavailable, customers who want it cannot purchase it and are likely to buy from a competitor instead. This results in lost sales and can also affect customer loyalty.
 
-A simple fixed stock-count threshold is not, by itself, a signal of urgency. Two products with the same remaining stock can represent very different levels of risk depending on how frequently each one is purchased. For example, an item that does not sell quickly, with 10 units left may not need attention for weeks, while an item that sells out quickly within days, with the same number of units remaining may sell out within a day. A meaningful low-stock condition therefore needs to account for stock level relative to daily sales. Profit is shown when available but does not affect the condition.
+A simple fixed stock-count threshold is not, by itself, a signal of urgency. Two products with the same remaining stock can represent very different levels of risk depending on how frequently each one is purchased. For example, an item that does not sell quickly, with 10 units left may not need attention for weeks, while an item that sells out quickly within days, with the same number of units remaining may sell out within a day. A meaningful low-stock condition therefore needs to account for stock level relative to daily sales. Profit is recorded when available but does not affect the condition.
 
 Additionally, research on retail inventory practices provides a baseline for how inventory is monitored in retail environments. The research article _On the Measurement of Inventory Record Inaccuracies_ describes several inventory-audit methods reported by retailers, including gap scans that may be performed daily or weekly to identify and investigate shelf stockouts and cycle counts that may be performed weekly or monthly for selected products (Glock et al., 2025). These practices demonstrate that inventory monitoring can involve recurring checks of inventory records and physical stock. However, recurring checks may not continuously evaluate the risk associated with fast-moving products. The store manager reviews every recommendation the pipeline produces. The store manager may approve, reject, or modify each recommendation, and is the only stakeholder authorized to act on it. The pipeline does not place orders on its own. This retained human authority ensures that final purchasing decisions, which carry financial risk, remain with a human who can weigh factors the system may not capture, such as an upcoming promotion, product delivery delays, or a seasonal demand shift.
 
@@ -114,22 +114,22 @@ _Legend: blue/purple = human roles, teal = AI system processing, gray = decision
 
 **Figure 3.3:** Solution architecture of the implemented prototype. Section 5 explains each part.
 
-## 4 Requirement Analysis
+## 4. Requirement Analysis
 
 ### 4.1 Functional Requirements and Validation Questions
 
 | ID    | Priority | Functional Requirement                                                                                                                                                                              | Source / Rationale                               | Validation Question                                                | Expected Evidence                                                                                                                 |
 | ----- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | FR-01 | High     | An authorized inventory employee or store manager can upload inventory data as CSV (PDF is out of scope).                                                                                           | Staff must provide data to start the analysis.   | Does the system accept and parse a valid CSV?                      | For CSV files like **demo_inventory.csv** and **synthetic_inventory_100.csv**, every row is either parsed or reported as invalid. |
-| FR-02 | High     | The system analyzes stock, units sold in 30 days, and profit margin when available.                                                                                                                 | Low-stock evaluation needs this data.            | Does the analysis use the available fields?                        | Output values match the uploaded file.                                                                                            |
-| FR-03 | High     | The Rules Engine flags items with 7 or fewer days of stock left (stock ÷ average daily sales over 30 days). Profit is displayed only.                                                               | The flag must use more than a fixed stock count. | Are items flagged by how fast they sell?                           | A fast and a slow seller with the same stock get different results.                                                               |
+| FR-02 | High     | The system reads stock, units sold in 30 days, and profit margin when available.                                                                                                                    | Low-stock evaluation needs this data.            | Does the analysis use the available fields?                        | Output values match the uploaded file.                                                                                            |
+| FR-03 | High     | The Rules Engine flags items with 7 or fewer days of stock left (stock ÷ average daily sales over 30 days). Profit is recorded only.                                                                | The flag must use more than a fixed stock count. | Are items flagged by how fast they sell?                           | A fast and a slow seller with the same stock get different results.                                                               |
 | FR-04 | High     | Each flagged item gets a reorder recommendation.                                                                                                                                                    | Managers need a proposed action.                 | Does every flagged item get one?                                   | Every flagged item has a recommendation.                                                                                          |
 | FR-05 | High     | An AI model writes a 2–5 sentence justification citing the calculated data. A predefined template is used if the AI fails validation or times out.                                                  | Managers need to know why an item was flagged.   | Does each recommendation give a reason based on the uploaded data? | Each recommendation has a reason (AI or template).                                                                                |
 | FR-06 | High     | The store manager can approve, reject, or modify each recommendation before any action is taken.                                                                                                    | The manager keeps final authority.               | Can the manager decide, and is the decision recorded?              | Statuses are saved correctly after each decision.                                                                                 |
 | FR-07 | Medium   | Missing fields are noted. Missing optional data (profit) still gives a recommendation. Missing or invalid name, stock, or 30-day sales gives an insufficient-data message and no AI recommendation. | Users need to know what information is missing.  | Does the system tell optional from required missing data?          | Both cases behave as described.                                                                                                   |
 | FR-08 | High     | Reorder quantity is max(0, average daily sales × 14 − current stock), rounded up. Zero sales and zero stock goes to the store manager with no quantity.                                             | Managers need a proposed quantity.               | Is the reorder quantity correct?                                   | Quantities match the formula (13.33 rounds up to 14).                                                                             |
 
-## 4.2 Non-Functional Requirements
+### 4.2 Non-Functional Requirements
 
 | ID     | Priority | Category                | Measurable Requirement                                                                                                                                                          | Source / Rationale                                                |
 | ------ | -------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
@@ -150,15 +150,15 @@ _Legend: blue/purple = human roles, teal = AI system processing, gray = decision
 The pipeline uses Decision Intelligence with some Data Intelligence elements (CSV input). It has three parts:
 
 1. **Rules Engine:** This component is in charge of calculating daily sales, days of stock, reorder amount, as well as other important calculations.
-2. **AI explanation:** AI will be used to write the recommendation based on the provided data and calculations. The recommendation will be around 2-5 sentences for each item that is flagged. If a call is to fail for some reason, there is a fallback template that is provided.
+2. **AI explanation:** AI will be used to write the explanation based on the provided data and calculations. The recommendation will be around 2-5 sentences for each item that is flagged. If a call is to fail for some reason, there is a fallback template that is provided.
 3. **Review:** The final decision falls under the store manager. He or she can approve, reject, and modify the recommendations. All decisions are logged and saved into Supabase (if configured). However, it is important to consider that the system will never place orders.
 
 Note: The project provides a login with two roles controls access, and every permission check goes in an access log.
 
 ### 5.2 How Does the System Work?
 
-1. The user logs in
-2. The user generates a CSV and it is uploaded.
+1. The user logs in.
+2. The user uploads a CSV file (they can generate their own).
 3. The Rules Engine calculates daily sales, days of stock, and reorder quantity. Items with 7 or fewer days are flagged.
 4. Flagged items go to the AI in parallel. Each answer is checked, and failed, slow, or invalid answers use the template. The source (AI or template) is saved.
 5. Each recommendation is saved as **Pending review** with its file name, row, and upload ID.
@@ -248,14 +248,14 @@ The Rules Engine is **calculate_inventory_metrics**. Optional saving uses **save
 | Reorder quantity  | **ceil(max(0, average_daily_sales \* 14 - current_stock))**                                           |
 | Zero sales        | With stock: not flagged. With zero stock: flagged for manager review, no quantity, no AI or template. |
 | Insufficient data | Missing or invalid name, stock, or sales: reported and skipped                                        |
-| Profit            | Display only                                                                                          |
+| Profit            | Recorded only                                                                                         |
 
 Required CSV fields: **item_name**, **current_stock**, **units_sold_30d**. Optional: profit and supplier cost. Example: 10 units with 90 sold gives 3.3 days left, flagged, reorder 32; 10 units with 6 sold gives 50 days, not flagged. The pipeline assumes delivery in 7 days or less and does not track supplier lead times, so the manager adjusts quantities. The 7-day and 14-day values are prototype parameters tested only on synthetic data.
 
 ### 6.3 Data and Review Rules
 
 - Only calculated facts for flagged items go to the AI. Raw rows and supplier cost are never sent.
-- AI text must be 2–5 sentences, use only supplied numbers, state the days left and reorder quantity, and not tell the reader to order. Otherwise the template is used. Each recommendation record AI or TEMPLATE.
+- AI text must be 2–5 sentences, use only supplied numbers, state the days left and reorder quantity, and not tell the reader to order. Otherwise the template is used. Each recommendation records AI or TEMPLATE.
 - A modification needs a reason and a whole-number quantity of at least 1. The original quantity and justification are kept. Decided recommendations are locked.
 - Roles: employees can upload and view; managers can also review and see supplier cost. Permissions are checked before protected actions and logged.
 
@@ -392,7 +392,7 @@ Justification sources: AI = 5 | TEMPLATE = 0
 [...]
 ```
 
-## 11. Observed Behavior, Limitations, and Links
+## 11. Observed Behavior, Limitations, and Next Steps
 
 **What worked:** The pipeline gave the expected numbers. The AI check and template fallback kept runs from failing. Employees were blocked from review and making decisions.
 
@@ -404,22 +404,24 @@ Justification sources: AI = 5 | TEMPLATE = 0
 - The 7-day and 14-day values are fixed, and supplier lead times are not modeled.
 - AI text sometimes has small wording problems (for example words stuck together), and the template writes "1 units" for one unit.
 
+**What's next:** Test this prototype with real scenarios and real data as well. Also, an interactive web application would be very useful for the users. Additionally, add real accounts that handle proper access control and take seasonal trends into account.
+
 ## Conclusion
 
-The Low-Stock Detection Pipeline is a working prototype that helps small retail stores detect items that are low-stock and help decide for future product reorder. The pipeline incorporates a Rules Engine that helps with calculations, such as days of stock left and daily sales. The AI componenet helps write the explanation for each item. Finally, the store manager will be responsible for the final decision to modify, approve, or reject the recommendation.
+The Low-Stock Detection Pipeline is a working prototype that helps small retail stores detect items that are low-stock and help decide for future product reorder. The pipeline incorporates a Rules Engine that helps with calculations, such as days of stock left and daily sales. The AI component helps write the explanation for each item. Finally, the store manager will be responsible for the final decision to modify, approve, or reject the recommendation.
 
 ## Notes on AI Assistance
 
 **Final Project AI Assistance:** I used Claude (in Claude Code) to help build and test the prototype and update this report. I started from my own design and first version of my report. I gradually implemented generated text from Claude. I would look over and analyze the text from Claude and modify any part of the generated text that did not follow the requirements of my pipeline. Additionally, for the code section, I started off by creating the code myself and using Claude as a coding assistant. I would prompt Claude to suggest optimal and improved code. I tested the generated code and implemented it in my code files.
 
-**Rejected or revised AI output:** I did encounter some AI output that did not work well for me is that it recommedned me to call AI every time for each item. The intial modle that was recommended to me was gpt 5.5. However, this approached did not work as the AI did not generate AI text for all the flagged ietms. I decided to chnage the model to gpt-4.1-mini after that problem. Some of Claude's tests did fail, so I had to investifate and look into the failures and why they happened. Additionally, when I tried connecting Supabase to my system, I couldn't since the AI gave me bad starter code that I had builded on top of it. However, I fixed the issues by looking back in the code and giving AI context of my code to help me solve the issues. I validated my results and ran tests by using my sample CSV files I created and uploading them.
+**Rejected or revised AI output:** I did encounter some AI output that did not work well for me. Claude recommended me to call AI every time for each item. The initial model that was recommended to me was gpt 5.5. However, this approach did not work as the AI did not generate AI text for all the flagged items. I decided to change the model to gpt-4.1-mini after that problem. Some of Claude's tests did fail, so I had to investigate and look into the failures and why they happened. Additionally, when I tried connecting Supabase to my system, I couldn't since the AI gave me bad starter code that I had built on top of it. However, I fixed the issues by looking back in the code and giving AI context of my code to help me solve the issues. I validated my results and ran tests by using my sample CSV files I created and uploading them.
 
 **AI Citations** (examples of prompts used):
 
 - Claude (Anthropic). Accessed 2026-09-23. Prompt: "This is my initial draft. Based on the requirements for the deliverable from the previous PDF, is my draft good. Give me suggestions for improvement." https://claude.ai/
 - Claude (Anthropic), Claude desktop app. Accessed 2026-10-03. Prompt: "I have now attached my completed Assignment 1. Use the cen4010-solution-design skill and the Assignment 2 materials already in this Project. Treat Assignment 1 as the established baseline..."
 - Claude (Anthropic), Claude desktop app. Accessed 2026-10-03. Prompt: "The current diagram is too dense when rendered... please redesign Section 6 for visual readability..."
-- Claude (Anthropic), Claude desktop app. Accessed 2026-10-05. Prompt: generate a 2–5 sentence justification for a flagged item using only the supplied calculated facts (AA Batteries 4-pack example in Section 6.5).
+- Claude (Anthropic), Claude desktop app. Accessed 2026-10-05. Prompt: generate a 2–5 sentence justification for a flagged item using only the supplied calculated facts (AA Batteries 4-pack example).
 - Claude (Anthropic), Claude Code. Accessed 2026-11-28. Prompt: "update my rules_engine.py so that it reflects my actual rules for my pipeline" https://claude.ai/
 - Claude (Anthropic), Claude Code. Accessed 2026-11-28. Prompt: "update my project so that it can incorporate supabase. Give me the skeleton code first" https://claude.ai/
 - Claude (Anthropic), Claude Code. Accessed 2026-11-28. Prompt: "can you make me a few py files to put in my test folder to test my application. You can do one by one if you want." https://claude.ai/
