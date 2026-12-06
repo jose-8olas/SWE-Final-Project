@@ -6,7 +6,7 @@ Course project for CEN 5035 / CEN 4010, Florida Atlantic University. Author: Jos
 
 - Report: the Solution Design Report PDF is in this repository (`docs/`) and was submitted with the project.
 - Repository: https://github.com/jose-8olas/SWE-Final-Project
-- Demo video: https://youtu.be/oVgbgXcNKC0 or click below to view video as well
+- Demo video: https://youtu.be/oVgbgXcNKC0 (or click below). I cleared my previous test runs for simplicity, as I had many.
 
 [![Demo video](https://img.youtube.com/vi/oVgbgXcNKC0/0.jpg)](https://youtu.be/oVgbgXcNKC0)
 
