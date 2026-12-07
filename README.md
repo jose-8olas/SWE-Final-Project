@@ -150,7 +150,7 @@ Note: You do not need to `pip install supabase` since it is in the requirements.
 
 ## AI assistance
 
-AI was used to develop the README instructions. AI gave me the initial draft sed on my report and code files. I modified the README and then asked AI to adjust my wording and improve clarity. I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report.
+AI was used to develop the README instructions. AI gave me the initial draft based on my report and code files. I modified the README and then asked AI to adjust my wording and improve clarity. I used Claude to help write and test the code and draft parts of the report. I ran and reviewed everything myself. What I changed or rejected is in the report.
 
 ## Validation evidence
 
