@@ -61,13 +61,13 @@ pip install -r requirements.txt
 
 **3. Add your settings**
 
-Copy `.env.example` to youre `.env`:
+Copy `.env.example` to your `.env`:
 
 ```powershell
 copy .env.example .env
 ```
 
-Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not wanted commited.
+Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not want commited.
 
 ```
 OPENAI_API_KEY=your-key-here
@@ -112,13 +112,13 @@ The tests use a fake AI, so they need no API key or internet.
 
 ## Your own CSV
 
-| Column           | Required | Meaning                           |
-| ---------------- | -------- | --------------------------------- |
-| `item_name`      | Yes      | Product name                      |
-| `current_stock`  | Yes      | Units in stock (0 or more)        |
-| `units_sold_30d` | Yes      | Units sold in the last 30 days    |
-| `profit_margin`  | No       | Shown only; does not change flags |
-| `supplier_cost`  | No       | Confidential; manager only        |
+| Column           | Required | Meaning                              |
+| ---------------- | -------- | ------------------------------------ |
+| `item_name`      | Yes      | Product name                         |
+| `current_stock`  | Yes      | Units in stock (0 or more)           |
+| `units_sold_30d` | Yes      | Units sold in the last 30 days       |
+| `profit_margin`  | No       | Recorded only; does not change flags |
+| `supplier_cost`  | No       | Confidential; manager only           |
 
 `python generate_data.py` rebuilds the 100-item dataset. Use fictional data only. This file can be modified to create different 100-item dataset.
 
