@@ -67,7 +67,7 @@ Copy `.env.example` to your `.env`:
 copy .env.example .env
 ```
 
-Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not want commited.
+Open `.env` and set your OpenAI key. Never commit `.env`. Double check you added files to `.gitignore` that you do not want committed.
 
 ```
 OPENAI_API_KEY=your-key-here
@@ -137,7 +137,7 @@ Note: You do not need to `pip install supabase` since it is in the requirements.
 
 ## Files
 
-`main.py` (runs the flow), `csv_handler.py` (read and validate), `rules_engine.py` (calculations), `justification.py` and `llm_client.py` (AI, check, template), `recommendation.py`, `review.py` and `review_cli.py` (manager review), `access.py` (login and roles), `storage.py` and `schema.sql` (optional Supabase), `generate_data.py`(generates 100-item dataste), `tests/`, `data/`.
+`main.py` (runs the flow), `csv_handler.py` (read and validate), `rules_engine.py` (calculations), `justification.py` and `llm_client.py` (AI, check, template), `recommendation.py`, `review.py` and `review_cli.py` (manager review), `access.py` (login and roles), `storage.py` and `schema.sql` (optional Supabase), `generate_data.py` (generates 100-item dataset), `tests/`, `data/`.
 
 ## Known limitations
 
